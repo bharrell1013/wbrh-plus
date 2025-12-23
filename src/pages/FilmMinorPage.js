@@ -169,6 +169,23 @@ const FilmMinorPage = () => {
             </div>
           ))}
         </div>
+
+        {/* Letterboxd Link */}
+        <div className="mt-12 flex justify-center">
+          <a
+            href="https://letterboxd.com/bharrell1013/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center space-x-3 px-6 py-3 bg-[#14181C] rounded-lg text-white font-semibold hover:bg-[#20262C] transition-all shadow-lg group border border-gray-700"
+          >
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fletterboxd_logo.png?alt=media&token=3f4cdd7f-5f6f-4b5d-978f-2c427a367962"
+              alt="Letterboxd"
+              className="w-6 h-6 object-contain"
+            />
+            <span>View my Letterboxd</span>
+          </a>
+        </div>
       </div>
     </div>
   );
