@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { logSocialLinkClick } from "../firebaseUtils";
 // import { getProjects } from "../firebaseUtils"; // Uncomment this in your actual project
 
 // --- MOCK DATA FOR PREVIEW PURPOSES (DELETE THIS IN YOUR PROJECT) ---
@@ -124,6 +125,7 @@ const AboutMePage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-400 hover:text-blue-300 transition-colors font-semibold"
+              onClick={() => logSocialLinkClick("Collectr (Bio)", collectrLink)}
             >
               collecting Pokémon cards
             </a>
@@ -229,6 +231,12 @@ const AboutMePage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 px-6 py-3 bg-[#0077b5] rounded-lg text-white font-semibold hover:bg-[#006396] transition-all shadow-lg group border border-blue-400/20"
+              onClick={() =>
+                logSocialLinkClick(
+                  "LinkedIn",
+                  "https://www.linkedin.com/in/william-bailey-rankin-harrell/"
+                )
+              }
             >
               <img
                 src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Flinkedin_logo.png?alt=media&token=7099910d-8369-433e-a322-45aae0cba3e7"
@@ -242,6 +250,9 @@ const AboutMePage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 px-6 py-3 bg-[#24292e] rounded-lg text-white font-semibold hover:bg-[#2f363d] transition-all shadow-lg group border border-gray-700"
+              onClick={() =>
+                logSocialLinkClick("GitHub", "https://github.com/bharrell1013")
+              }
             >
               <img
                 src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fgithub_logo.png?alt=media&token=ebe1effe-01ee-44bb-b750-d3a7155e8623"
@@ -255,6 +266,7 @@ const AboutMePage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 px-6 py-3 bg-gradient-to-r from-sky-500 to-cyan-400 rounded-lg text-white font-semibold hover:from-sky-400 hover:to-cyan-300 transition-all shadow-lg group"
+              onClick={() => logSocialLinkClick("Collectr", collectrLink)}
             >
               <img
                 src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fcollectr_logo.png?alt=media&token=fd9842ac-50be-4b1d-8e62-41d4f1ab6b23"
@@ -268,6 +280,12 @@ const AboutMePage = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-3 px-6 py-3 bg-[#14181C] rounded-lg text-white font-semibold hover:bg-[#20262C] transition-all shadow-lg group border border-gray-700"
+              onClick={() =>
+                logSocialLinkClick(
+                  "Letterboxd",
+                  "https://letterboxd.com/bharrell1013/"
+                )
+              }
             >
               <img
                 src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fletterboxd_logo.png?alt=media&token=3f4cdd7f-5f6f-4b5d-978f-2c427a367962"

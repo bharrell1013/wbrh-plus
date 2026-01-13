@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebaseConfig";
+import { logSocialLinkClick } from "../firebaseUtils";
 
 const YouTubeEmbed = ({ videoId }) => {
   return (
@@ -45,7 +46,7 @@ const FilmMinorPage = () => {
 
   const getYouTubeId = (url) => {
     const match = url.match(
-      /(?:youtu\.be\/|youtube\.com(?:\/embed\/|\/v\/|\/watch\?v=|\/user\/\S+|\/ytscreeningroom\?v=|\/sandalsResorts#\w\/\w\/.*\/))([^\/&\?]{10,12})/
+      /(?:youtu\.be\/|youtube\.com(?:\/embed\/|\/v\/|\/watch\?v=|\/user\/\S+|\/ytscreeningroom\?v=|\/sandalsResorts#\w\/\w\/.*\/))([^/&?]{10,12})/
     );
     return match && match[1];
   };
@@ -177,6 +178,12 @@ const FilmMinorPage = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center space-x-3 px-6 py-3 bg-[#14181C] rounded-lg text-white font-semibold hover:bg-[#20262C] transition-all shadow-lg group border border-gray-700"
+            onClick={() =>
+              logSocialLinkClick(
+                "Letterboxd (Film Page)",
+                "https://letterboxd.com/bharrell1013/"
+              )
+            }
           >
             <img
               src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fletterboxd_logo.png?alt=media&token=3f4cdd7f-5f6f-4b5d-978f-2c427a367962"

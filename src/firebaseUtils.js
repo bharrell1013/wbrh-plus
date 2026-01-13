@@ -7,16 +7,57 @@ import {
   query,
   where,
   addDoc,
-  updateDoc,
-  deleteDoc,
 } from "firebase/firestore";
-import {
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject,
-} from "firebase/storage";
-import { db, storage } from "./firebaseConfig";
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { db, storage, analytics } from "./firebaseConfig";
+import { logEvent } from "firebase/analytics";
+
+// Analytics Helpers
+export const logAnalyticsEvent = (eventName, params = {}) => {
+  if (analytics) {
+    try {
+      logEvent(analytics, eventName, params);
+    } catch (error) {
+      console.warn("Analytics Error:", error);
+    }
+  }
+};
+
+export const logPageView = (pageName) => {
+  logAnalyticsEvent("page_view", { page_title: pageName });
+};
+
+export const logProjectClick = (project) => {
+  logAnalyticsEvent("select_content", {
+    content_type: "project",
+    item_id: project.id,
+    item_name: project.title,
+    category: project.categoryId || "unknown",
+  });
+};
+
+export const logCategoryClick = (categoryId, categoryTitle) => {
+  logAnalyticsEvent("select_content", {
+    content_type: "category",
+    item_id: categoryId,
+    item_name: categoryTitle,
+  });
+};
+
+export const logNavigationClick = (label, path) => {
+  logAnalyticsEvent("navigation_click", {
+    label,
+    path,
+  });
+};
+
+export const logSocialLinkClick = (platform, url) => {
+  logAnalyticsEvent("social_link_click", {
+    platform,
+    url,
+    content_type: "social_link",
+  });
+};
 
 // Projects
 export const getProjects = async (categoryId = null) => {

@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { logCategoryClick } from "../firebaseUtils";
 
 const CategoryTiles = ({ categories }) => {
   const rowRef = useRef(null);
@@ -79,6 +80,7 @@ const CategoryTiles = ({ categories }) => {
               key={category.id}
               to={`/category/${category.id}`}
               className="flex-none w-[60vw] sm:w-[40vw] md:w-[20vw] lg:w-[16vw] transition-all duration-300"
+              onClick={() => logCategoryClick(category.id, category.title)}
             >
               <div className="aspect-[16/9] rounded-lg overflow-hidden bg-gray-800 shadow-lg hover:shadow-[0_40px_58px_-16px_rgba(0,0,0,0.8)] border-[3px] border-[rgba(249,249,249,0.1)] md:group-hover:border-[#00b4d8]/40 hover:!border-[#00b4d8] transition-all duration-300 hover:scale-105 relative">
                 {category.bannerImage ? (
