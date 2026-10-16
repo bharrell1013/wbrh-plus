@@ -1,122 +1,198 @@
 // components/Navbar.js
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import {
+  Menu,
+  X,
+  Home,
+  Briefcase,
+  Sparkles,
+  Film,
+  User,
+} from "lucide-react";
 import { logNavigationClick } from "../firebaseUtils";
+
+const navItems = [
+  {
+    label: "Home",
+    path: "/",
+    icon: Home,
+    match: (pathname) => pathname === "/",
+  },
+  {
+    label: "Professional",
+    path: "/category/professional",
+    logLabel: "Professional Experience",
+    icon: Briefcase,
+    match: (pathname) => pathname === "/category/professional",
+  },
+  {
+    label: "Personal",
+    path: "/category/personal",
+    logLabel: "Personal Projects",
+    icon: Sparkles,
+    match: (pathname) =>
+      pathname.startsWith("/category/") && pathname !== "/category/professional",
+  },
+  {
+    label: "Film Minor",
+    path: "/film-minor",
+    icon: Film,
+    match: (pathname) => pathname === "/film-minor",
+  },
+  {
+    label: "About Me",
+    path: "/about",
+    icon: User,
+    match: (pathname) => pathname === "/about",
+  },
+];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
   return (
-    <nav className="fixed top-0 w-full bg-gradient-to-b from-[#090b13] to-transparent z-50 px-4 md:px-8 py-4 transition-all duration-300">
-      <div className="flex items-center justify-between">
-        <Link
-          to="/"
-          className="text-xl md:text-2xl font-bold text-white flex-shrink-0"
-          onClick={() => logNavigationClick("Logo", "/")}
-        >
-          WBRH<span className="text-2xl md:text-3xl font-light">+</span>
-        </Link>
+    <nav
+      className={`fixed top-0 w-full z-50 px-4 md:px-10 transition-all duration-300 ${
+        isScrolled
+          ? "h-16 bg-[#090b13]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.65)]"
+          : "h-[72px] bg-gradient-to-b from-[#090b13]/95 via-[#090b13]/60 to-transparent"
+      }`}
+    >
+      <div className="h-full max-w-[1600px] mx-auto flex items-center justify-between">
+        {/* Left: Brand Logo + Disney+ Style Navigation Items */}
+        <div className="flex items-center space-x-8 lg:space-x-10">
+          <Link
+            to="/"
+            className="group relative flex items-center select-none flex-shrink-0"
+            onClick={() => logNavigationClick("Logo", "/")}
+          >
+            <span
+              className="text-2xl md:text-[26px] font-extrabold tracking-tight text-white"
+              style={{ fontFamily: "'Montserrat', 'Plus Jakarta Sans', sans-serif" }}
+            >
+              WBRH
+            </span>
+            <span className="text-2xl md:text-[28px] font-light text-[#38bdf8] ml-0.5 drop-shadow-[0_0_10px_rgba(56,189,248,0.65)] group-hover:scale-110 transition-transform">
+              +
+            </span>
+          </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
-          <Link
-            to="/about"
-            className="text-gray-300 hover:text-white whitespace-nowrap"
-            onClick={() => logNavigationClick("About Me", "/about")}
-          >
-            About Me
-          </Link>
-          <Link
-            to="/category/professional"
-            className="text-gray-300 hover:text-white whitespace-nowrap"
-            onClick={() =>
-              logNavigationClick(
-                "Professional Experience",
-                "/category/professional"
-              )
-            }
-          >
-            Professional Experience
-          </Link>
-          <Link
-            to="/category/personal"
-            className="text-gray-300 hover:text-white whitespace-nowrap"
-            onClick={() =>
-              logNavigationClick("Personal Projects", "/category/personal")
-            }
-          >
-            Personal Projects
-          </Link>
-          <Link
-            to="/film-minor"
-            className="text-gray-300 hover:text-white whitespace-nowrap"
-            onClick={() => logNavigationClick("Film Minor", "/film-minor")}
-          >
-            Film Minor
-          </Link>
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.match(location.pathname);
+
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() =>
+                    logNavigationClick(item.logLabel || item.label, item.path)
+                  }
+                  className="group relative flex items-center gap-2 py-2 text-[13px] font-bold uppercase tracking-[0.12em] text-gray-200 hover:text-white transition-colors whitespace-nowrap"
+                >
+                  <Icon
+                    size={15}
+                    className={`transition-colors duration-200 ${
+                      isActive
+                        ? "text-[#38bdf8]"
+                        : "text-gray-400 group-hover:text-white"
+                    }`}
+                  />
+                  <span className={isActive ? "text-white" : ""}>
+                    {item.label}
+                  </span>
+                  {/* Disney+ Sliding Underline */}
+                  <span
+                    className={`absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-gradient-to-r from-white via-white to-[#38bdf8] transition-all duration-300 origin-left ${
+                      isActive
+                        ? "scale-x-100 opacity-100"
+                        : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="md:hidden text-white p-2"
-          aria-label="Toggle menu"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Right: Disney+ Profile Switcher Pill (Desktop) & Mobile Menu Toggle */}
+        <div className="flex items-center gap-3">
+          <Link
+            to="/about"
+            onClick={() => logNavigationClick("Profile Pill", "/about")}
+            className="hidden sm:flex items-center gap-2.5 pl-3 pr-1.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-white/25 transition-all duration-200 group"
+            title="Bailey Harrell · About Me"
+          >
+            <span className="text-xs font-semibold text-gray-300 group-hover:text-white transition-colors hidden lg:inline">
+              Bailey Harrell
+            </span>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#00b4d8] via-[#0284c7] to-[#1e3a8a] flex items-center justify-center text-xs font-extrabold text-white shadow-[0_0_12px_rgba(0,180,216,0.4)] ring-2 ring-white/20 group-hover:ring-white/60 transition-all">
+              BH
+            </div>
+          </Link>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden text-white p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Dropdown */}
       {isMenuOpen && (
-        <div className="md:hidden mt-4 pb-4 bg-[#090b13]/95 backdrop-blur-sm rounded-lg">
-          <div className="flex flex-col space-y-3 px-4">
-            <Link
-              to="/about"
-              className="text-gray-300 hover:text-white py-2"
-              onClick={() => {
-                setIsMenuOpen(false);
-                logNavigationClick("About Me (Mobile)", "/about");
-              }}
-            >
-              About Me
-            </Link>
-            <Link
-              to="/category/professional"
-              className="text-gray-300 hover:text-white py-2"
-              onClick={() => {
-                setIsMenuOpen(false);
-                logNavigationClick(
-                  "Professional Experience (Mobile)",
-                  "/category/professional"
-                );
-              }}
-            >
-              Professional Experience
-            </Link>
-            <Link
-              to="/category/personal"
-              className="text-gray-300 hover:text-white py-2"
-              onClick={() => {
-                setIsMenuOpen(false);
-                logNavigationClick(
-                  "Personal Projects (Mobile)",
-                  "/category/personal"
-                );
-              }}
-            >
-              Personal Projects
-            </Link>
-            <Link
-              to="/film-minor"
-              className="text-gray-300 hover:text-white py-2"
-              onClick={() => {
-                setIsMenuOpen(false);
-                logNavigationClick("Film Minor (Mobile)", "/film-minor");
-              }}
-            >
-              Film Minor
-            </Link>
+        <div className="md:hidden mt-2 py-3 px-3 bg-[#0d101b]/95 backdrop-blur-xl rounded-xl border border-white/15 shadow-2xl">
+          <div className="flex flex-col space-y-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.match(location.pathname);
+
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    logNavigationClick(
+                      `${item.logLabel || item.label} (Mobile)`,
+                      item.path
+                    );
+                  }}
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? "bg-[#00b4d8]/15 text-white border border-[#00b4d8]/30"
+                      : "text-gray-300 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  <Icon
+                    size={17}
+                    className={isActive ? "text-[#38bdf8]" : "text-gray-400"}
+                  />
+                  <span>{item.logLabel || item.label}</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       )}

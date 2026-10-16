@@ -204,8 +204,7 @@ export const localProjects = [
     shortDescription: 'Enterprise legacy migration to React 18.',
     categoryId: 'professional',
     technologies: ['React 18', 'Kendo UI', 'ASP.NET MVC 5', 'Gulp', 'SASS'],
-    imageUrl: 'https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/dr-horton%2Fdrh_logo.png?alt=media',
-    imageFit: 'contain',
+    imageUrl: '/images/warranty-system-cover.svg',
     featured: true,
     images: null,
     imagesNote:

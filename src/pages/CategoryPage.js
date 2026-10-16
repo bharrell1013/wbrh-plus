@@ -1,6 +1,7 @@
 // pages/CategoryPage.js
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, Layers, Cpu, ExternalLink } from "lucide-react";
 import { getCategoryByDocId, getProjects } from "../firebaseUtils";
 import {
   localCategories,
@@ -26,13 +27,11 @@ const CategoryPage = () => {
           setCategory(localCategory);
 
           if (categoryId === "professional") {
-            // Filter local projects for professional
             const categoryProjects = localProjects.filter(
               (p) => p.categoryId === "professional"
             );
             setProjects(categoryProjects);
           } else if (categoryId === "personal") {
-            // For personal, get all projects that are NOT professional
             const firebaseProjects = await getProjects();
             const allProjects = [...localProjects, ...firebaseProjects];
             const personalProjects = allProjects.filter(
@@ -40,7 +39,6 @@ const CategoryPage = () => {
             );
             setProjects(personalProjects);
           } else {
-            // Filter local projects
             const categoryProjects = localProjects.filter(
               (p) => p.categoryId === categoryId
             );
@@ -52,11 +50,9 @@ const CategoryPage = () => {
         }
 
         // 2. Fallback to Firebase
-        // Fetch category details using the document ID
         const categoryData = await getCategoryByDocId(categoryId);
         setCategory(categoryData);
 
-        // Fetch projects for this category
         const projectsData = await getProjects(categoryId);
         setProjects(projectsData);
       } catch (error) {
@@ -71,73 +67,96 @@ const CategoryPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0F1014] flex items-center justify-center">
-        <div className="text-white">Loading...</div>
+      <div className="min-h-screen pt-24 px-6 md:px-12 max-w-7xl mx-auto space-y-8 animate-pulse">
+        <div className="h-44 rounded-2xl bg-white/[0.04] border border-white/10" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <div
+              key={i}
+              className="aspect-[16/9] rounded-xl bg-white/[0.04] border border-white/10"
+            />
+          ))}
+        </div>
       </div>
     );
   }
 
   if (!category) {
     return (
-      <div className="min-h-screen bg-[#0F1014] flex items-center justify-center">
-        <div className="text-white">Category not found</div>
+      <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+        <h1 className="text-2xl font-bold text-white mb-3">
+          Category not found
+        </h1>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#090b13] font-bold text-sm hover:bg-[#38bdf8] transition-colors"
+        >
+          <ArrowLeft size={16} />
+          Back to Home
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#0F1014]">
-      {/* Category Banner */}
-      <div className="relative h-auto aspect-video md:h-[40vh] w-full">
+    <div className="min-h-screen pt-16">
+      {/* Disney+ Collection Hero Header */}
+      <div className="relative overflow-hidden border-b border-white/[0.07] bg-gradient-to-b from-[#171d30]/90 via-[#101422] to-transparent">
+        {/* Ambient Radial Spotlight */}
+        <div className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[300px] rounded-full bg-[#00b4d8]/15 blur-3xl" />
+
         {category.bannerImage && (
           <img
             src={category.bannerImage}
-            alt={category.title}
-            className="w-full h-full object-cover"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 w-56 h-56 object-contain opacity-15 blur-[1px] hidden lg:block"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F1014] via-[#0F1014]/60 to-transparent">
-          <div className="absolute bottom-0 left-0 p-8">
-            <h1 className="text-4xl font-bold text-white mb-2">
-              {category.title}
-            </h1>
-            <p className="text-gray-300 text-lg">{category.description}</p>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-10">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white mb-5 transition-colors"
+          >
+            <ArrowLeft size={14} />
+            <span>Back to Home</span>
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/15 border border-[#00b4d8]/35 text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-[0.14em]">
+              <Layers size={12} />
+              WBRH+ Hub
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/10 text-xs font-semibold text-gray-300">
+              {projects.length} {projects.length === 1 ? "Project" : "Projects"}
+            </span>
           </div>
+
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2.5">
+            {category.title}
+          </h1>
+          {category.description && (
+            <p className="text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed">
+              {category.description}
+            </p>
+          )}
         </div>
       </div>
 
       {/* Projects Grid */}
-      <div className="max-w-7xl mx-auto px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
           {projects.map((project) => (
-            <div
-              key={project.id}
-              className="group transition-transform hover:scale-[1.02]"
-            >
+            <div key={project.id}>
               <ProjectTile project={project} />
-              <div className="mt-2.5">
-                <h3 className="text-white font-semibold text-base truncate">
-                  {project.title}
-                </h3>
-                {project.subtitle ? (
-                  <div className="text-gray-400 text-xs truncate mt-0.5">
-                    {project.subtitle}
-                  </div>
-                ) : (
-                  project.createdAt && (
-                    <div className="text-gray-400 text-xs mt-0.5">
-                      {new Date(project.createdAt).getFullYear()}
-                    </div>
-                  )
-                )}
-              </div>
             </div>
           ))}
         </div>
 
         {projects.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-20">
-            <p className="text-gray-400 text-lg mb-4">
+          <div className="flex flex-col items-center justify-center py-20 bg-white/[0.02] rounded-2xl border border-white/10">
+            <p className="text-gray-400 text-lg">
               No projects found in this category
             </p>
           </div>
@@ -145,46 +164,86 @@ const CategoryPage = () => {
 
         {/* Standalone Feature Case Studies on Professional Experience Page */}
         {categoryId === "professional" && featureCaseStudies.length > 0 && (
-          <div className="mt-16 pt-12 border-t border-gray-800">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+          <div className="mt-16 pt-12 border-t border-white/10">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-extrabold uppercase tracking-[0.14em]">
+                <Cpu size={12} />
+                Architecture Deep Dives
+              </span>
+            </div>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2 tracking-tight">
               Standalone Feature Case Studies
             </h2>
-            <p className="text-gray-400 mb-8">
-              Deep-dive architectural breakdowns of cross-platform workflows
+            <p className="text-gray-400 mb-8 max-w-2xl text-sm md:text-base">
+              End-to-end architectural breakdowns of cross-platform systems
               engineered at D.R. Horton.
             </p>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {featureCaseStudies.map((cs) => (
-                <div
-                  key={cs.id}
-                  className="bg-[#181b24] border border-gray-800 hover:border-sky-500/40 transition-colors rounded-xl p-6 space-y-4 shadow-lg"
-                >
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">
-                      {cs.subtitle}
+              {featureCaseStudies.map((cs) => {
+                const relatedProjects = (cs.relatedProjectIds || [])
+                  .map((id) => localProjects.find((p) => p.id === id))
+                  .filter(Boolean);
+
+                return (
+                  <div
+                    key={cs.id}
+                    className="bg-gradient-to-b from-[#1a1f30]/90 to-[#121521]/90 border border-white/10 hover:border-[#38bdf8]/50 transition-all duration-300 rounded-2xl p-6 md:p-7 flex flex-col justify-between space-y-5 disney-card-shadow"
+                  >
+                    <div className="space-y-4">
+                      <div>
+                        <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#38bdf8] mb-1.5">
+                          {cs.subtitle}
+                        </div>
+                        <h3 className="text-xl font-extrabold text-white leading-snug">
+                          {cs.title}
+                        </h3>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-black/25 border border-white/[0.06]">
+                        <h4 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                          Problem Statement
+                        </h4>
+                        <p className="text-gray-200 text-sm leading-relaxed">
+                          {cs.problem}
+                        </p>
+                      </div>
+
+                      <div>
+                        <h4 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                          Architecture &amp; Implementation
+                        </h4>
+                        <ul className="space-y-2 text-gray-300 text-sm leading-relaxed">
+                          {cs.architecture.map((point, index) => (
+                            <li key={index} className="flex items-start gap-2.5">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#38bdf8] flex-shrink-0" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold text-white">{cs.title}</h3>
+
+                    {relatedProjects.length > 0 && (
+                      <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mr-1">
+                          Related Titles:
+                        </span>
+                        {relatedProjects.map((rp) => (
+                          <Link
+                            key={rp.id}
+                            to={`/project/${rp.id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.06] hover:bg-[#38bdf8]/20 border border-white/10 hover:border-[#38bdf8]/40 text-xs font-semibold text-gray-200 hover:text-white transition-colors"
+                          >
+                            <span>{rp.title}</span>
+                            <ExternalLink size={11} />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
-                      Problem
-                    </h4>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      {cs.problem}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
-                      Architecture &amp; Implementation
-                    </h4>
-                    <ul className="list-disc pl-5 space-y-1.5 text-gray-300 text-sm leading-relaxed">
-                      {cs.architecture.map((point, index) => (
-                        <li key={index}>{point}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

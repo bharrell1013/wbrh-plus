@@ -20,7 +20,7 @@ const HomePage = () => {
           getProjects(),
         ]);
 
-        // Merge categories: Local first (Professional), then Firebase (reverse chronological or existing order)
+        // Merge categories: Local first (Professional, Personal), then Firebase
         const seenCategoryIds = new Set(localCategories.map((c) => c.id));
         const uniqueFirebaseCategories = [...firebaseCategories]
           .reverse()
@@ -92,28 +92,37 @@ const HomePage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-white">Loading...</div>
+      <div className="min-h-screen pt-20 px-4 md:px-12 max-w-[1600px] mx-auto space-y-8 animate-pulse">
+        <div className="w-full h-[420px] rounded-2xl bg-white/[0.04] border border-white/10" />
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {[...Array(5)].map((_, i) => (
+            <div
+              key={i}
+              className="aspect-[16/9] rounded-xl bg-white/[0.04] border border-white/10"
+            />
+          ))}
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen pb-12">
-      <div className="pt-16">
+    <div className="min-h-screen pb-8">
+      <div className="pt-[68px]">
         {/* Hero Slider */}
         <HeroSlider projects={featuredProjects} />
 
-        {/* Category Tiles */}
+        {/* Category Brand Hub Tiles */}
         <CategoryTiles categories={categories} />
 
         {/* Project Rows by Category */}
-        <div className="space-y-8">
+        <div className="space-y-4">
           {/* Professional Experience */}
           {projectsByCategory["professional"]?.length > 0 && (
             <div id="professional-experience">
               <CategoryRow
                 title="Professional Experience"
+                categoryId="professional"
                 projects={projectsByCategory["professional"]}
               />
             </div>
@@ -124,6 +133,7 @@ const HomePage = () => {
             <div id="personal-projects">
               <CategoryRow
                 title="Personal Projects"
+                categoryId="personal"
                 projects={projectsByCategory["personal"]}
               />
             </div>

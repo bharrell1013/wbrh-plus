@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="warrantyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d18" />
+      <stop offset="50%" stop-color="#101d33" />
+      <stop offset="100%" stop-color="#0d283a" />
+    </linearGradient>
+    <linearGradient id="reactCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#00b4d8" />
+    </linearGradient>
+    <linearGradient id="shieldEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <radialGradient id="warrantyGlow" cx="62%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#090d18" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#warrantyBg)" />
+  <rect width="1200" height="675" fill="url(#warrantyGlow)" />
+
+  <!-- Subtle Architectural Grid Lines -->
+  <g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1.5">
+    <line x1="0" y1="135" x2="1200" y2="135" />
+    <line x1="0" y1="270" x2="1200" y2="270" />
+    <line x1="0" y1="405" x2="1200" y2="405" />
+    <line x1="0" y1="540" x2="1200" y2="540" />
+    <line x1="240" y1="0" x2="240" y2="675" />
+    <line x1="480" y1="0" x2="480" y2="675" />
+    <line x1="720" y1="0" x2="720" y2="675" />
+    <line x1="960" y1="0" x2="960" y2="675" />
+  </g>
+
+  <!-- Main Illustration Centered Slightly Right for Hero Compatibility -->
+  <g transform="translate(650, 338)">
+    <!-- Outer Orbital Rings -->
+    <circle cx="0" cy="0" r="240" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="10 10" />
+    <circle cx="0" cy="0" r="205" fill="#0d1729" fill-opacity="0.78" stroke="#00b4d8" stroke-opacity="0.35" stroke-width="2.5" />
+
+    <!-- Modernized React 18 Data Grid Window -->
+    <g transform="translate(-15, 10)">
+      <rect x="-150" y="-110" width="300" height="205" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+      <!-- Window Header Bar -->
+      <path d="M -150,-80 Q -150,-110 -120,-110 L 120,-110 Q 150,-110 150,-80 Z" fill="#1e293b" />
+      <line x1="-150" y1="-78" x2="150" y2="-78" stroke="#334155" stroke-width="2" />
+      <!-- Window Controls -->
+      <circle cx="-126" cy="-94" r="5" fill="#f43f5e" />
+      <circle cx="-108" cy="-94" r="5" fill="#fbbf24" />
+      <circle cx="-90" cy="-94" r="5" fill="#10b981" />
+
+      <!-- Search & Filter Pills in Toolbar -->
+      <rect x="-130" y="-62" width="90" height="18" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5" />
+      <rect x="-28" y="-62" width="56" height="18" rx="6" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.5" />
+      <rect x="38" y="-62" width="56" height="18" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+
+      <!-- Kendo React Grid Rows -->
+      <g transform="translate(-130, -32)">
+        <!-- Row 1 -->
+        <rect x="0" y="0" width="260" height="28" rx="6" fill="#1e293b" />
+        <circle cx="16" cy="14" r="6" fill="#10b981" />
+        <rect x="32" y="9" width="75" height="10" rx="4" fill="#e2e8f0" />
+        <rect x="122" y="9" width="55" height="10" rx="4" fill="#64748b" />
+        <rect x="195" y="7" width="52" height="14" rx="7" fill="#059669" fill-opacity="0.35" stroke="#34d399" stroke-width="1.2" />
+
+        <!-- Row 2 -->
+        <rect x="0" y="38" width="260" height="28" rx="6" fill="#1e293b" />
+        <circle cx="16" cy="52" r="6" fill="#38bdf8" />
+        <rect x="32" y="47" width="92" height="10" rx="4" fill="#e2e8f0" />
+        <rect x="138" y="47" width="42" height="10" rx="4" fill="#64748b" />
+        <rect x="195" y="45" width="52" height="14" rx="7" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1.2" />
+
+        <!-- Row 3 -->
+        <rect x="0" y="76" width="260" height="28" rx="6" fill="#1e293b" />
+        <circle cx="16" cy="90" r="6" fill="#fbbf24" />
+        <rect x="32" y="85" width="68" height="10" rx="4" fill="#e2e8f0" />
+        <rect x="115" y="85" width="62" height="10" rx="4" fill="#64748b" />
+        <rect x="195" y="83" width="52" height="14" rx="7" fill="#d97706" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.2" />
+      </g>
+    </g>
+
+    <!-- Floating React 18 Atom Badge (Top Left) -->
+    <g transform="translate(-145, -110)">
+      <circle cx="0" cy="0" r="46" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+      <ellipse cx="0" cy="0" rx="28" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+      <ellipse cx="0" cy="0" rx="28" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(60)" />
+      <ellipse cx="0" cy="0" rx="28" ry="11" fill="none" stroke="#38bdf8" stroke-width="2.5" transform="rotate(120)" />
+      <circle cx="0" cy="0" r="5.5" fill="#38bdf8" />
+    </g>
+
+    <!-- Floating Home Warranty Protection Shield (Bottom Right) -->
+    <g transform="translate(135, 65)">
+      <path d="M 0,-58 L 48,-38 L 48,6 C 48,38 26,62 0,74 C -26,62 -48,38 -48,6 L -48,-38 Z"
+            fill="#0f172a" stroke="url(#shieldEmerald)" stroke-width="3.5" stroke-linejoin="round" />
+      <path d="M 0,-44 L 36,-29 L 36,4 C 36,29 19,48 0,58 C -19,48 -36,29 -36,4 L -36,-29 Z"
+            fill="url(#shieldEmerald)" fill-opacity="0.22" />
+      <!-- Checkmark Inside Shield -->
+      <path d="M -14,4 L -4,15 L 18,-9" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

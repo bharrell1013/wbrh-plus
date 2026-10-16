@@ -10,7 +10,7 @@ const LoadingScreen = () => {
   useEffect(() => {
     // Show arc slightly after initial render
     setTimeout(() => setShowArc(true), 200);
-    // Show plus sign after arc animation starts
+    // Show plus sign after arc animation reaches the +
     setTimeout(() => setShowPlus(true), 1000);
     // Begin exit animation
     setTimeout(() => setStartExit(true), 2200);
@@ -33,11 +33,11 @@ const LoadingScreen = () => {
             <div className="arc" />
           </div>
         )}
-        {showPlus && (
-          <div className="plus-container">
-            <h1 className="plus-text">+</h1>
-          </div>
-        )}
+        <div className="plus-container">
+          {showLogo && (
+            <h1 className={`plus-text ${showPlus ? 'plus-visible' : ''}`}>+</h1>
+          )}
+        </div>
       </div>
     </div>
   );

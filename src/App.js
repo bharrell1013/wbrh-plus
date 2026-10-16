@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import LoadingScreen from './components/LoadingScreen';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
@@ -39,6 +39,7 @@ const App = () => {
           <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="/project/:projectId" element={<ProjectPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>
     </Router>

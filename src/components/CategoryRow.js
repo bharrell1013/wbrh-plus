@@ -1,19 +1,19 @@
-import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useRef, useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import ProjectTile from "./ProjectTile";
 
-const CategoryRow = ({ title, projects }) => {
+const CategoryRow = ({ title, categoryId, projects = [] }) => {
   const rowRef = useRef(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
 
-  // Don't show arrows if we have 4 or fewer items
   const hasArrows = projects.length > 4;
 
   const scroll = (direction) => {
     if (rowRef.current) {
       const { current } = rowRef;
-      const scrollAmount = current.clientWidth * 0.8; // Scroll 80% of view width
+      const scrollAmount = current.clientWidth * 0.78;
 
       if (direction === "left") {
         current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
@@ -26,32 +26,57 @@ const CategoryRow = ({ title, projects }) => {
   const handleScroll = () => {
     if (rowRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = rowRef.current;
-      setShowLeftArrow(scrollLeft > 0);
-      setShowRightArrow(scrollLeft + clientWidth < scrollWidth - 10);
+      setShowLeftArrow(scrollLeft > 8);
+      setShowRightArrow(scrollLeft + clientWidth < scrollWidth - 12);
     }
   };
 
+  useEffect(() => {
+    handleScroll();
+    window.addEventListener("resize", handleScroll);
+    return () => window.removeEventListener("resize", handleScroll);
+  }, [projects]);
+
   return (
-    <div className="mb-8 relative group">
-      <h2 className="text-xl text-[#f9f9f9] font-bold mb-3 px-4 md:px-12">
-        {title}
-      </h2>
+    <section className="mb-8 relative group/row max-w-[1600px] mx-auto">
+      {/* Row Header */}
+      <div className="flex items-baseline justify-between px-4 md:px-12 mb-1">
+        <div className="flex items-center gap-3">
+          <h2 className="text-lg md:text-xl text-[#f9f9f9] font-extrabold tracking-tight">
+            {title}
+          </h2>
+          <span className="text-xs font-semibold text-gray-400 bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-full">
+            {projects.length}
+          </span>
+        </div>
+
+        {categoryId && (
+          <Link
+            to={`/category/${categoryId}`}
+            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-[#38bdf8] transition-colors"
+          >
+            <span>View All</span>
+            <ArrowRight size={13} />
+          </Link>
+        )}
+      </div>
 
       <div className="relative">
-        {/* Left Arrow - Visible on Hover & Desktop */}
+        {/* Left Arrow */}
         {hasArrows && (
           <div
-            className={`hidden md:flex absolute left-0 top-0 bottom-0 w-12 z-40 bg-gradient-to-r from-[#1a1d29] to-transparent items-center justify-center transition-opacity duration-300 ${
+            className={`hidden md:flex absolute left-0 top-0 bottom-8 w-14 z-30 bg-gradient-to-r from-[#0e111a] via-[#0e111a]/80 to-transparent items-center justify-center transition-opacity duration-300 ${
               showLeftArrow
-                ? "opacity-0 group-hover:opacity-100"
+                ? "opacity-0 group-hover/row:opacity-100"
                 : "opacity-0 pointer-events-none"
             }`}
           >
             <button
               onClick={() => scroll("left")}
-              className="p-1 hover:text-white text-gray-300 hover:scale-125 transition-transform"
+              aria-label={`Scroll ${title} left`}
+              className="p-2 rounded-full bg-black/50 border border-white/15 hover:border-white/40 hover:text-white text-gray-200 hover:scale-110 transition-all backdrop-blur-sm"
             >
-              <ChevronLeft size={40} />
+              <ChevronLeft size={28} />
             </button>
           </div>
         )}
@@ -60,39 +85,39 @@ const CategoryRow = ({ title, projects }) => {
         <div
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto px-4 md:px-12 py-8 gap-4 no-scrollbar scroll-smooth items-start"
+          className="flex overflow-x-auto px-4 md:px-12 pt-3 pb-6 gap-5 no-scrollbar scroll-smooth items-start"
         >
           {projects.map((project) => (
             <div
               key={project.id}
-              className="flex-none w-[60vw] sm:w-[30vw] md:w-[25vw] lg:w-[20vw] transition-all duration-300 p-1"
+              className="flex-none w-[68vw] sm:w-[42vw] md:w-[28vw] lg:w-[21.5vw] max-w-[340px] transition-all duration-300"
             >
               <ProjectTile project={project} />
             </div>
           ))}
-          {/* Padding to ensure last item is fully visible */}
-          <div className="w-4 md:w-12 flex-none" />
+          <div className="w-4 md:w-8 flex-none" />
         </div>
 
         {/* Right Arrow */}
         {hasArrows && (
           <div
-            className={`hidden md:flex absolute right-0 top-0 bottom-0 w-12 z-40 bg-gradient-to-l from-[#1a1d29] to-transparent items-center justify-center transition-opacity duration-300 ${
+            className={`hidden md:flex absolute right-0 top-0 bottom-8 w-14 z-30 bg-gradient-to-l from-[#0e111a] via-[#0e111a]/80 to-transparent items-center justify-center transition-opacity duration-300 ${
               showRightArrow
-                ? "opacity-0 group-hover:opacity-100"
+                ? "opacity-0 group-hover/row:opacity-100"
                 : "opacity-0 pointer-events-none"
             }`}
           >
             <button
               onClick={() => scroll("right")}
-              className="p-1 hover:text-white text-gray-300 hover:scale-125 transition-transform"
+              aria-label={`Scroll ${title} right`}
+              className="p-2 rounded-full bg-black/50 border border-white/15 hover:border-white/40 hover:text-white text-gray-200 hover:scale-110 transition-all backdrop-blur-sm"
             >
-              <ChevronRight size={40} />
+              <ChevronRight size={28} />
             </button>
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

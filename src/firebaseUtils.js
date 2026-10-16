@@ -65,6 +65,21 @@ export const logSocialLinkClick = (platform, url) => {
   });
 };
 
+// Normalize Firestore project records (fix known typos & add presentation hints)
+const normalizeProject = (raw) => {
+  if (!raw) return raw;
+  const normalized = { ...raw };
+
+  if (
+    typeof normalized.title === "string" &&
+    normalized.title.includes("Trafflic")
+  ) {
+    normalized.title = normalized.title.replace("Trafflic", "Traffic");
+  }
+
+  return normalized;
+};
+
 // Projects
 export const getProjects = async (categoryId = null) => {
   try {
@@ -77,11 +92,13 @@ export const getProjects = async (categoryId = null) => {
       if (!pendingAllProjectsPromise) {
         pendingAllProjectsPromise = getDocs(projectsRef)
           .then((snapshot) => {
-            const results = snapshot.docs.map((docSnap) => ({
-              id: docSnap.id,
-              ...docSnap.data(),
-              createdAt: docSnap.data().createdAt?.toDate(),
-            }));
+            const results = snapshot.docs.map((docSnap) =>
+              normalizeProject({
+                id: docSnap.id,
+                ...docSnap.data(),
+                createdAt: docSnap.data().createdAt?.toDate(),
+              })
+            );
             cachedAllProjects = results;
             return results;
           })
@@ -115,11 +132,14 @@ export const getProjects = async (categoryId = null) => {
 
     const processDoc = (docSnap) => {
       if (!projectMap.has(docSnap.id)) {
-        projectMap.set(docSnap.id, {
-          id: docSnap.id,
-          ...docSnap.data(),
-          createdAt: docSnap.data().createdAt?.toDate(),
-        });
+        projectMap.set(
+          docSnap.id,
+          normalizeProject({
+            id: docSnap.id,
+            ...docSnap.data(),
+            createdAt: docSnap.data().createdAt?.toDate(),
+          })
+        );
       }
     };
 
@@ -144,10 +164,10 @@ export const getProject = async (projectId) => {
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
-      return {
+      return normalizeProject({
         id: docSnap.id,
         ...docSnap.data(),
-      };
+      });
     } else {
       throw new Error("Project not found");
     }

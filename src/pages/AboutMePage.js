@@ -1,4 +1,15 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import {
+  Code2,
+  Layers,
+  Wrench,
+  GraduationCap,
+  Award,
+  ExternalLink,
+  Briefcase,
+  Sparkles,
+} from "lucide-react";
 import { logSocialLinkClick, getProjects } from "../firebaseUtils";
 
 const AboutMePage = () => {
@@ -25,6 +36,7 @@ const AboutMePage = () => {
   const skills = [
     {
       category: "Languages",
+      icon: Code2,
       items: [
         "C#",
         "JavaScript / JSX",
@@ -39,6 +51,7 @@ const AboutMePage = () => {
     },
     {
       category: "Frameworks & Libraries",
+      icon: Layers,
       items: [
         "React 18",
         ".NET MAUI (.NET 10)",
@@ -54,6 +67,7 @@ const AboutMePage = () => {
     },
     {
       category: "Tools, APIs & DevOps",
+      icon: Wrench,
       items: [
         "SQL Server",
         "Git",
@@ -69,93 +83,176 @@ const AboutMePage = () => {
     },
   ];
 
+  const socialProfiles = [
+    {
+      name: "LinkedIn",
+      subtitle: "Professional Network",
+      url: "https://www.linkedin.com/in/william-bailey-rankin-harrell/",
+      logo: "https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Flinkedin_logo.png?alt=media&token=7099910d-8369-433e-a322-45aae0cba3e7",
+      hoverBorder: "hover:border-[#0a66c2]",
+      accentBg: "from-[#0a66c2]/25 to-transparent",
+    },
+    {
+      name: "GitHub",
+      subtitle: "Code & Repositories",
+      url: "https://github.com/bharrell1013",
+      logo: "https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fgithub_logo.png?alt=media&token=ebe1effe-01ee-44bb-b750-d3a7155e8623",
+      hoverBorder: "hover:border-white/60",
+      accentBg: "from-white/15 to-transparent",
+    },
+    {
+      name: "Collectr",
+      subtitle: "Pokémon TCG Showcase",
+      url: collectrLink,
+      logo: "https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fcollectr_logo.png?alt=media&token=fd9842ac-50be-4b1d-8e62-41d4f1ab6b23",
+      hoverBorder: "hover:border-[#38bdf8]",
+      accentBg: "from-[#38bdf8]/25 to-transparent",
+    },
+    {
+      name: "Letterboxd",
+      subtitle: "Film Diary & Reviews",
+      url: "https://letterboxd.com/bharrell1013/",
+      logo: "https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fletterboxd_logo.png?alt=media&token=3f4cdd7f-5f6f-4b5d-978f-2c427a367962",
+      hoverBorder: "hover:border-emerald-400",
+      accentBg: "from-emerald-500/20 to-transparent",
+    },
+  ];
+
   return (
-    <div className="min-h-screen pt-16 pb-12 bg-[#1a1d29]">
-      {/* Hero Section */}
-      <div className="relative w-full h-[40vh] bg-gradient-to-b from-[#090b13] to-[#1a1d29]">
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center z-10">
-            <h1 className="text-5xl font-bold text-white mb-4 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] tracking-wide">
-              About Me
-            </h1>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 mx-auto rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+    <div className="min-h-screen pt-16 pb-12">
+      {/* Disney+ Creator Spotlight Hero Header */}
+      <div className="relative overflow-hidden border-b border-white/[0.08] bg-gradient-to-b from-[#181f36]/90 via-[#101422] to-transparent">
+        {/* Ambient Radial Glows */}
+        <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[320px] rounded-full bg-[#00b4d8]/15 blur-3xl" />
+
+        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-8 pt-10 pb-12 flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            {/* Disney+ Profile Avatar Emblem */}
+            <div className="relative flex-shrink-0">
+              <div className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-[#00b4d8] via-[#0284c7] to-[#1e3a8a] flex items-center justify-center text-3xl md:text-4xl font-extrabold text-white shadow-[0_0_35px_rgba(0,180,216,0.45)] ring-4 ring-white/20">
+                BH
+              </div>
+              <span className="absolute -bottom-1 -right-1 px-2 py-0.5 rounded-full bg-[#090b13] border border-[#38bdf8]/50 text-[10px] font-extrabold uppercase tracking-wider text-[#38bdf8]">
+                Creator
+              </span>
+            </div>
+
+            <div>
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-[0.14em]">
+                  <Briefcase size={12} />
+                  Fullstack Software Engineer · D.R. Horton
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.06] border border-white/10 text-gray-300 text-[11px] font-bold">
+                  Purdue CS &apos;25
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2">
+                Bailey Harrell
+              </h1>
+              <p className="text-gray-300 text-sm md:text-base max-w-xl">
+                Engineering enterprise full-stack web &amp; mobile platforms
+                with the pacing and intentionality of cinema.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#090b13] hover:bg-[#38bdf8] font-extrabold text-xs uppercase tracking-wider transition-colors shadow-lg"
+            >
+              <Sparkles size={14} />
+              <span>View Work</span>
+            </Link>
           </div>
         </div>
-        {/* Background Overlay for better text contrast */}
-        <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
-      {/* Content Section */}
-      <div className="max-w-5xl mx-auto px-8 -mt-20 relative z-10">
+      {/* Main Content Container */}
+      <div className="max-w-5xl mx-auto px-6 md:px-8 pt-10 space-y-10">
         {/* Bio Section */}
-        <div className="bg-[#1e2129]/90 backdrop-blur-sm rounded-xl p-8 shadow-2xl mb-12 border border-gray-700/50 hover:border-gray-600 transition-all duration-300">
-          <h2 className="text-3xl font-bold text-white mb-6 drop-shadow-md">
+        <div className="relative overflow-hidden bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 backdrop-blur-md rounded-2xl p-7 md:p-9 disney-card-shadow border border-white/10">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+
+          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-5 tracking-tight">
             Hello, World!
           </h2>
 
-          <p className="text-gray-200 text-lg leading-relaxed mb-6 drop-shadow-sm">
-            I’m{" "}
-            <span className="font-semibold text-blue-400">Bailey Harrell</span>,
-            a Fullstack Software Engineer at D.R. Horton. I like building things
-            that feel thoughtful, polished, and alive. Whether I’m engineering
-            enterprise scheduling and 5,000-lot transactional data workflows,
-            modernizing legacy web platforms in React, or shipping cross-platform
-            .NET MAUI Blazor Hybrid mobile features from scratch, what keeps me
-            hooked is the{" "}
-            <span className="text-blue-400 font-semibold">
-              creative problem-solving
-            </span>
-            . I want the things I build to look good, feel good, and make sense.
-          </p>
+          <div className="space-y-5 text-gray-200 text-base md:text-[17px] leading-relaxed">
+            <p>
+              I’m{" "}
+              <span className="font-bold text-[#38bdf8]">Bailey Harrell</span>,
+              a Fullstack Software Engineer at D.R. Horton. I like building
+              things that feel thoughtful, polished, and alive. Whether I’m
+              engineering enterprise scheduling and 5,000-lot transactional data
+              workflows, modernizing legacy web platforms in React, or shipping
+              cross-platform .NET MAUI Blazor Hybrid mobile features from
+              scratch, what keeps me hooked is the{" "}
+              <span className="text-[#38bdf8] font-semibold">
+                creative problem-solving
+              </span>
+              . I want the things I build to look good, feel good, and make
+              sense.
+            </p>
 
-          <p className="text-gray-200 text-lg leading-relaxed mb-6 drop-shadow-sm">
-            My background in Film and Video Studies still shows up in my work.
-            It taught me to think about pacing, clarity, and emotion — ideas
-            that end up shaping the way I design interfaces and structure code.
-            A good user experience has the same rhythm as a{" "}
-            <span className="text-blue-400 font-semibold">
-              well-edited scene
-            </span>
-            .
-          </p>
+            <p>
+              My background in Film and Video Studies still shows up in my work.
+              It taught me to think about pacing, clarity, and emotion — ideas
+              that end up shaping the way I design interfaces and structure
+              code. A good user experience has the same rhythm as a{" "}
+              <span className="text-[#38bdf8] font-semibold">
+                well-edited scene
+              </span>
+              .
+            </p>
 
-          <p className="text-gray-200 text-lg leading-relaxed drop-shadow-sm">
-            When I’m not coding, I’m usually playing story-driven games,
-            watching movies,{" "}
-            <a
-              href={collectrLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-400 hover:text-blue-300 transition-colors font-semibold"
-              onClick={() => logSocialLinkClick("Collectr (Bio)", collectrLink)}
-            >
-              collecting Pokémon cards
-            </a>
-            , or tinkering with whatever idea catches my attention. I like
-            exploring creative projects just to see where they lead, and that
-            same curiosity follows me into everything I build.
-          </p>
+            <p>
+              When I’m not coding, I’m usually playing story-driven games,
+              watching movies,{" "}
+              <a
+                href={collectrLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#38bdf8] hover:text-white underline decoration-[#38bdf8]/50 underline-offset-4 transition-colors font-semibold"
+                onClick={() =>
+                  logSocialLinkClick("Collectr (Bio)", collectrLink)
+                }
+              >
+                collecting Pokémon cards
+              </a>
+              , or tinkering with whatever idea catches my attention. I like
+              exploring creative projects just to see where they lead, and that
+              same curiosity follows me into everything I build.
+            </p>
+          </div>
         </div>
 
-        {/* Skills Bubbles */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold text-white mb-6 drop-shadow-md">
+        {/* Skills & Expertise */}
+        <div>
+          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-5 tracking-tight">
             Skills &amp; Expertise
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {skills.map(({ category, items }) => (
+            {skills.map(({ category, icon: Icon, items }) => (
               <div
                 key={category}
-                className="bg-[#1e2129]/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 group"
+                className="relative bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-6 disney-card-shadow border border-white/10 hover:border-[#38bdf8]/40 transition-all duration-300 group"
               >
-                <h3 className="text-xl font-semibold text-blue-400 mb-4 group-hover:text-blue-300 transition-colors">
-                  {category}
-                </h3>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-2 rounded-lg bg-[#00b4d8]/15 border border-[#00b4d8]/30 text-[#38bdf8]">
+                    <Icon size={18} />
+                  </div>
+                  <h3 className="text-lg font-extrabold text-white group-hover:text-[#38bdf8] transition-colors">
+                    {category}
+                  </h3>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {items.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1 bg-gray-800/80 rounded-full text-sm text-gray-200 border border-gray-700 group-hover:border-blue-500/30 transition-colors shadow-sm"
+                      className="px-3 py-1.5 bg-white/[0.05] hover:bg-white/[0.1] rounded-lg text-xs font-semibold text-gray-200 border border-white/10 transition-colors"
                     >
                       {item}
                     </span>
@@ -166,136 +263,130 @@ const AboutMePage = () => {
           </div>
         </div>
 
-        {/* Additional Sections */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <div className="bg-[#1e2129]/90 backdrop-blur-sm rounded-xl p-8 shadow-lg border border-gray-700/50 hover:border-gray-600 transition-all duration-300">
-            <h3 className="text-2xl font-semibold text-white mb-4 drop-shadow-md">
-              Education
-            </h3>
-            <div className="text-gray-300 space-y-3">
-              <p className="font-bold text-xl text-blue-400">
+        {/* Education & Achievements */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-7 disney-card-shadow border border-white/10">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 rounded-xl bg-[#00b4d8]/15 border border-[#00b4d8]/30 text-[#38bdf8]">
+                <GraduationCap size={20} />
+              </div>
+              <h3 className="text-xl font-extrabold text-white">Education</h3>
+            </div>
+
+            <div className="text-gray-300 space-y-2">
+              <p className="font-extrabold text-xl text-[#38bdf8]">
                 Purdue University
               </p>
-              <p className="text-lg text-gray-200">B.S. Computer Science</p>
-              <p className="text-sm text-gray-400">Class of 2025 • GPA: 3.53</p>
-              <div className="mt-4 pt-4 border-t border-gray-700/50">
-                <p className="font-medium text-white">Tracks</p>
-                <p className="text-sm text-gray-300">
-                  Software Engineering &amp; Algorithmic Foundations
-                </p>
-                <p className="font-medium text-white mt-2">Minor</p>
-                <p className="text-sm text-gray-300">Film and Video Studies</p>
+              <p className="text-base font-semibold text-white">
+                B.S. in Computer Science
+              </p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                Class of 2025 • GPA: 3.53
+              </p>
+              <div className="mt-4 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">
+                    Concentrations
+                  </p>
+                  <p className="text-sm text-gray-200 font-medium">
+                    Software Engineering &amp; Algorithmic Foundations
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">
+                    Minor
+                  </p>
+                  <p className="text-sm text-gray-200 font-medium">
+                    Film and Video Studies
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-[#1e2129]/90 backdrop-blur-sm rounded-xl p-8 shadow-lg border border-gray-700/50 hover:border-gray-600 transition-all duration-300">
-            <h3 className="text-2xl font-semibold text-white mb-4 drop-shadow-md">
-              Achievements
-            </h3>
-            <div className="text-gray-300">
-              <ul className="space-y-4">
-                <li className="flex items-start group">
-                  <span className="mr-3 text-yellow-500 group-hover:scale-110 transition-transform duration-200">
-                    ★
-                  </span>
-                  <span className="text-gray-200">Eagle Scout</span>
-                </li>
-                <li className="flex items-start group">
-                  <span className="mr-3 text-yellow-500 group-hover:scale-110 transition-transform duration-200">
-                    ★
-                  </span>
-                  <span className="text-gray-200">
-                    MIT App Inventor App of the Month (2x Winner)
-                  </span>
-                </li>
-                <li className="flex items-start group">
-                  <span className="mr-3 text-yellow-500 group-hover:scale-110 transition-transform duration-200">
-                    ★
-                  </span>
-                  <span className="text-gray-200">
-                    Certificate in Collaborative Leadership
-                  </span>
-                </li>
-              </ul>
+          <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-7 disney-card-shadow border border-white/10">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400">
+                <Award size={20} />
+              </div>
+              <h3 className="text-xl font-extrabold text-white">
+                Honors &amp; Achievements
+              </h3>
             </div>
+
+            <ul className="space-y-3.5">
+              {[
+                {
+                  title: "Eagle Scout",
+                  detail: "Boy Scouts of America",
+                },
+                {
+                  title: "MIT App Inventor App of the Month",
+                  detail: "2x Global Winner",
+                },
+                {
+                  title: "Certificate in Collaborative Leadership",
+                  detail: "Purdue University",
+                },
+              ].map((ach) => (
+                <li
+                  key={ach.title}
+                  className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]"
+                >
+                  <span className="text-amber-400 text-base leading-none mt-0.5">
+                    ★
+                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-white">{ach.title}</p>
+                    <p className="text-xs text-gray-400">{ach.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Links Section */}
-        <div className="bg-[#1e2129]/90 backdrop-blur-sm rounded-xl p-8 shadow-lg border border-gray-700/50 hover:border-gray-600 transition-all duration-300">
-          <h3 className="text-2xl font-semibold text-white mb-6 drop-shadow-md">
-            Links
-          </h3>
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="https://www.linkedin.com/in/william-bailey-rankin-harrell/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-3 px-6 py-3 bg-[#0077b5] rounded-lg text-white font-semibold hover:bg-[#006396] transition-all shadow-lg group border border-blue-400/20"
-              onClick={() =>
-                logSocialLinkClick(
-                  "LinkedIn",
-                  "https://www.linkedin.com/in/william-bailey-rankin-harrell/"
-                )
-              }
-            >
-              <img
-                src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Flinkedin_logo.png?alt=media&token=7099910d-8369-433e-a322-45aae0cba3e7"
-                alt="LinkedIn"
-                className="w-6 h-6 object-contain"
-              />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href="https://github.com/bharrell1013"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-3 px-6 py-3 bg-[#24292e] rounded-lg text-white font-semibold hover:bg-[#2f363d] transition-all shadow-lg group border border-gray-700"
-              onClick={() =>
-                logSocialLinkClick("GitHub", "https://github.com/bharrell1013")
-              }
-            >
-              <img
-                src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fgithub_logo.png?alt=media&token=ebe1effe-01ee-44bb-b750-d3a7155e8623"
-                alt="GitHub"
-                className="w-6 h-6 object-contain"
-              />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={collectrLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-3 px-6 py-3 bg-gradient-to-r from-sky-500 to-cyan-400 rounded-lg text-white font-semibold hover:from-sky-400 hover:to-cyan-300 transition-all shadow-lg group"
-              onClick={() => logSocialLinkClick("Collectr", collectrLink)}
-            >
-              <img
-                src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fcollectr_logo.png?alt=media&token=fd9842ac-50be-4b1d-8e62-41d4f1ab6b23"
-                alt="Collectr"
-                className="w-6 h-6 object-contain"
-              />
-              <span>Collectr</span>
-            </a>
-            <a
-              href="https://letterboxd.com/bharrell1013/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center space-x-3 px-6 py-3 bg-[#14181C] rounded-lg text-white font-semibold hover:bg-[#20262C] transition-all shadow-lg group border border-gray-700"
-              onClick={() =>
-                logSocialLinkClick(
-                  "Letterboxd",
-                  "https://letterboxd.com/bharrell1013/"
-                )
-              }
-            >
-              <img
-                src="https://firebasestorage.googleapis.com/v0/b/wbrh-plus.firebasestorage.app/o/about-me%2Fletterboxd_logo.png?alt=media&token=3f4cdd7f-5f6f-4b5d-978f-2c427a367962"
-                alt="Letterboxd"
-                className="w-6 h-6 object-contain"
-              />
-              <span>Letterboxd</span>
-            </a>
+        {/* Unified Disney+ Hub Social Links */}
+        <div>
+          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-5 tracking-tight">
+            Connect &amp; Profiles
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {socialProfiles.map((profile) => (
+              <a
+                key={profile.name}
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => logSocialLinkClick(profile.name, profile.url)}
+                className={`group relative overflow-hidden flex items-center justify-between p-4 rounded-xl bg-gradient-to-b from-[#1f2437] to-[#131724] border border-white/15 ${profile.hoverBorder} transition-all duration-300 hover:-translate-y-0.5 disney-card-shadow`}
+              >
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${profile.accentBg} opacity-40 group-hover:opacity-100 transition-opacity`}
+                />
+                <div className="relative z-10 flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-lg bg-black/30 border border-white/10 flex items-center justify-center p-2">
+                    <img
+                      src={profile.logo}
+                      alt={profile.name}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div>
+                    <div className="text-sm font-extrabold text-white">
+                      {profile.name}
+                    </div>
+                    <div className="text-[11px] text-gray-400 group-hover:text-gray-200 transition-colors">
+                      {profile.subtitle}
+                    </div>
+                  </div>
+                </div>
+                <ExternalLink
+                  size={15}
+                  className="relative z-10 text-gray-400 group-hover:text-white transition-colors"
+                />
+              </a>
+            ))}
           </div>
         </div>
       </div>
