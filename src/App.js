@@ -8,15 +8,21 @@ import ProjectPage from './pages/ProjectPage';
 import AboutMePage from './pages/AboutMePage';
 import FilmMinorPage from './pages/FilmMinorPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import { getCategories, getProjects } from './firebaseUtils';
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate initial loading
-    setTimeout(() => {
+    // Prefetch Firestore data in parallel while the intro animation plays
+    getCategories().catch(() => {});
+    getProjects().catch(() => {});
+
+    const timer = setTimeout(() => {
       setIsLoading(false);
     }, 3000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   if (isLoading) {

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="landBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1320" />
+      <stop offset="50%" stop-color="#112236" />
+      <stop offset="100%" stop-color="#0d2f3f" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="55%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0b1320" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background & Blueprint Topo Lines -->
+  <rect width="1200" height="675" fill="url(#landBg)" />
+  <rect width="1200" height="675" fill="url(#centerGlow)" />
+
+  <!-- Subtle Topographic Land Contours -->
+  <g fill="none" stroke="#38bdf8" stroke-opacity="0.12" stroke-width="2">
+    <path d="M -50 520 Q 300 430 650 510 T 1250 460" />
+    <path d="M -50 560 Q 320 470 670 550 T 1250 500" />
+    <path d="M -50 600 Q 340 510 690 590 T 1250 540" />
+    <path d="M 100 -40 Q 450 180 900 80 T 1250 220" />
+  </g>
+
+  <!-- Central Illustration: Isometric Land Subdivision Map, Homes Under Development & Scheduling Clock -->
+  <g transform="translate(640, 345)">
+    <!-- Outer Blueprint Compass Ring -->
+    <circle cx="0" cy="0" r="235" fill="none" stroke="#38bdf8" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="8 8" />
+    <circle cx="0" cy="0" r="205" fill="#0f1b2d" fill-opacity="0.7" stroke="#00b4d8" stroke-opacity="0.35" stroke-width="2" />
+
+    <!-- Isometric Land Development Subdivision Base Diamond -->
+    <g transform="translate(0, 25)">
+      <!-- Base Terrain Slab -->
+      <polygon points="0,-115 210,-10 0,95 -210,-10" fill="#132a3e" stroke="#38bdf8" stroke-width="2.5" />
+      <polygon points="-210,-10 0,95 0,120 -210,15" fill="#0c1d2c" stroke="#0284c7" stroke-width="2" />
+      <polygon points="210,-10 0,95 0,120 210,15" fill="#091521" stroke="#0284c7" stroke-width="2" />
+
+      <!-- Subdivision Roadways Dividing Lots -->
+      <line x1="-105" y1="-62" x2="105" y2="42" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="6" />
+      <line x1="-105" y1="42" x2="105" y2="-62" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="6" />
+
+      <!-- Developed Lot 1 (Top Quadrant - Green Turf) -->
+      <polygon points="0,-102 82,-61 0,-20 -82,-61" fill="url(#emeraldGrad)" opacity="0.85" />
+      <!-- Developed Lot 2 (Left Quadrant - Cyan Blueprint Lot) -->
+      <polygon points="-104,-50 -22,-9 -104,32 -186,-9" fill="url(#cyanGrad)" opacity="0.65" />
+      <!-- Developed Lot 3 (Right Quadrant - Amber Graded Lot) -->
+      <polygon points="104,-50 186,-9 104,32 22,-9" fill="url(#amberGrad)" opacity="0.75" />
+      <!-- Developed Lot 4 (Bottom Quadrant - Emerald Lot) -->
+      <polygon points="0,2 82,43 0,84 -82,43" fill="url(#emeraldGrad)" opacity="0.7" />
+
+      <!-- 3D Isometric House on Top Lot -->
+      <g transform="translate(0, -68)">
+        <!-- House Walls -->
+        <polygon points="-32,0 0,16 0,-20 -32,-36" fill="#e2e8f0" />
+        <polygon points="32,0 0,16 0,-20 32,-36" fill="#94a3b8" />
+        <!-- Pitched Roof -->
+        <polygon points="-36,-34 0,-16 0,-52 -20,-62" fill="#0284c7" />
+        <polygon points="36,-34 0,-16 0,-52 20,-62" fill="#0369a1" />
+        <polygon points="-20,-62 20,-62 0,-52" fill="#38bdf8" />
+        <!-- Door/Window Accents -->
+        <polygon points="-18,-8 -8,-3 -8,-18 -18,-23" fill="#0f172a" />
+        <polygon points="10,-6 22,-12 22,-22 10,-16" fill="#38bdf8" />
+      </g>
+
+      <!-- Second Smaller House Frame (Blueprint Wireframe on Left Lot) -->
+      <g transform="translate(-104, -14)" stroke="#e0f2fe" stroke-width="2" fill="#0284c7" fill-opacity="0.35">
+        <polygon points="-22,0 0,11 0,-14 -22,-25" />
+        <polygon points="22,0 0,11 0,-14 22,-25" />
+        <polygon points="-25,-24 0,-11 25,-24 0,-38" fill="#38bdf8" fill-opacity="0.6" />
+      </g>
+
+      <!-- Location / Lot Survey Pin on Right Lot -->
+      <g transform="translate(104, -22)">
+        <ellipse cx="0" cy="12" rx="14" ry="7" fill="#0f172a" opacity="0.5" />
+        <path d="M 0,10 C -16,-10 -22,-24 -22,-36 A 22,22 0 1,1 22,-36 C 22,-24 16,-10 0,10 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="2" />
+        <circle cx="0" cy="-36" r="8" fill="#0f172a" />
+      </g>
+    </g>
+
+    <!-- Floating Scheduling Calendar & Clock Badge (Top Right of Emblem) -->
+    <g transform="translate(135, -125)">
+      <rect x="-52" y="-48" width="104" height="96" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+      <path d="M -52,-22 Q -52,-48 -34,-48 L 34,-48 Q 52,-48 52,-22 Z" fill="url(#cyanGrad)" />
+      <!-- Calendar Binding Rings -->
+      <rect x="-26" y="-56" width="8" height="18" rx="4" fill="#e2e8f0" />
+      <rect x="18" y="-56" width="8" height="18" rx="4" fill="#e2e8f0" />
+      <!-- Calendar Grid Dots / Checkmarks -->
+      <rect x="-32" y="-6" width="16" height="12" rx="3" fill="#10b981" />
+      <rect x="-8" y="-6" width="16" height="12" rx="3" fill="#10b981" />
+      <rect x="16" y="-6" width="16" height="12" rx="3" fill="#38bdf8" />
+      <rect x="-32" y="14" width="16" height="12" rx="3" fill="#38bdf8" />
+      <rect x="-8" y="14" width="16" height="12" rx="3" fill="#f59e0b" />
+      <rect x="16" y="14" width="16" height="12" rx="3" fill="#334155" />
+
+      <!-- Overlapping Clock Circle -->
+      <g transform="translate(38, 34)">
+        <circle cx="0" cy="0" r="28" fill="#0f172a" stroke="#10b981" stroke-width="3" />
+        <line x1="0" y1="0" x2="0" y2="-14" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+        <line x1="0" y1="0" x2="11" y2="6" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+        <circle cx="0" cy="0" r="3" fill="#ffffff" />
+      </g>
+    </g>
+
+    <!-- Floating Document / Checklist Badge (Bottom Left of Emblem) -->
+    <g transform="translate(-155, -105)">
+      <rect x="-38" y="-46" width="76" height="92" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="2.5" />
+      <!-- Checkmarks + Lines -->
+      <path d="M -22,-20 L -16,-14 L -6,-26" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="2" y1="-19" x2="24" y2="-19" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+
+      <path d="M -22,2 L -16,8 L -6,-4" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="2" y1="3" x2="24" y2="3" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+
+      <path d="M -22,24 L -16,30 L -6,18" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="2" y1="25" x2="18" y2="25" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

@@ -14,19 +14,23 @@ const HomePage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // Fetch categories from Firebase
-        const firebaseCategories = await getCategories();
+        // Fetch categories and projects from Firebase in parallel
+        const [firebaseCategories, firebaseProjects] = await Promise.all([
+          getCategories(),
+          getProjects(),
+        ]);
 
         // Merge categories: Local first (Professional), then Firebase (reverse chronological or existing order)
-        // Ensure we don't have duplicates if ids collide (though unlikely here)
+        const seenCategoryIds = new Set(localCategories.map((c) => c.id));
+        const uniqueFirebaseCategories = [...firebaseCategories]
+          .reverse()
+          .filter((c) => !seenCategoryIds.has(c.id));
+
         const allCategories = [
           ...localCategories,
-          ...firebaseCategories.reverse(),
+          ...uniqueFirebaseCategories,
         ];
         setCategories(allCategories);
-
-        // Fetch projects from Firebase
-        const firebaseProjects = await getProjects();
 
         // Merge projects
         const allProjects = [...localProjects, ...firebaseProjects];
@@ -53,8 +57,8 @@ const HomePage = () => {
           return result;
         };
 
-        // Pick 2 random from professional, 1 random from personal
-        const randomProfessional = pickRandom(professionalProjects, 2);
+        // Pick 3 random from professional, 1 random from personal
+        const randomProfessional = pickRandom(professionalProjects, 3);
         const randomPersonal = pickRandom(personalProjects, 1);
 
         // Combine and shuffle for random display order
@@ -70,16 +74,10 @@ const HomePage = () => {
         setFeaturedProjects(finalFeatured);
 
         // Group projects by category
-        const projectsMap = {};
-
-        // 1. Professional Experience (Explicitly Local)
-        projectsMap["professional"] = localProjects.filter(
-          (p) => p.categoryId === "professional"
-        );
-
-        // 2. Personal Projects (Group everything else)
-        // Reuse personalProjects already calculated above
-        projectsMap["personal"] = personalProjects;
+        const projectsMap = {
+          professional: professionalProjects,
+          personal: personalProjects,
+        };
 
         setProjectsByCategory(projectsMap);
       } catch (error) {

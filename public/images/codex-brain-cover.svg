@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="100%" height="100%">
+  <defs>
+    <linearGradient id="brainBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090b14" />
+      <stop offset="50%" stop-color="#141229" />
+      <stop offset="100%" stop-color="#1d1136" />
+    </linearGradient>
+    <linearGradient id="LeftHemisphere" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <linearGradient id="RightHemisphere" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#00b4d8" />
+    </linearGradient>
+    <radialGradient id="brainAura" cx="55%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#00b4d8" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#090b14" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#brainBg)" />
+  <rect width="1200" height="675" fill="url(#brainAura)" />
+
+  <!-- Ambient Constellation Nodes -->
+  <g stroke="#a855f7" stroke-opacity="0.15" stroke-width="1.5">
+    <line x1="280" y1="140" x2="420" y2="210" />
+    <line x1="940" y1="150" x2="830" y2="230" />
+    <line x1="960" y1="490" x2="840" y2="430" />
+    <line x1="310" y1="520" x2="440" y2="440" />
+  </g>
+  <circle cx="280" cy="140" r="4" fill="#c084fc" opacity="0.4" />
+  <circle cx="940" cy="150" r="5" fill="#38bdf8" opacity="0.4" />
+  <circle cx="960" cy="490" r="4" fill="#38bdf8" opacity="0.4" />
+  <circle cx="310" cy="520" r="5" fill="#c084fc" opacity="0.4" />
+
+  <!-- Main Emblem: Glowing Geometric Circuit Brain & Open Codex Book -->
+  <g transform="translate(650, 335)">
+    <!-- Outer Halo Rings -->
+    <circle cx="0" cy="0" r="235" fill="none" stroke="#c084fc" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="12 10" />
+    <circle cx="0" cy="0" r="200" fill="#0f1424" fill-opacity="0.75" stroke="#818cf8" stroke-opacity="0.35" stroke-width="2.5" />
+
+    <!-- Code Brackets Flanking the Brain -->
+    <path d="M -145,-65 L -175,-20 L -145,25" fill="none" stroke="#c084fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+    <path d="M 145,-65 L 175,-20 L 145,25" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" />
+
+    <!-- Stylized Brain Silhouette (Left Hemisphere: Purple/Indigo AI, Right Hemisphere: Cyan Circuit) -->
+    <g transform="translate(0, -32)">
+      <!-- Left Brain Hemisphere Outline -->
+      <path d="M -8,-115
+               C -55,-115 -92,-88 -98,-48
+               C -122,-35 -132,-5 -122,25
+               C -130,55 -110,88 -78,96
+               C -62,115 -28,118 -8,102 Z"
+            fill="url(#LeftHemisphere)" fill-opacity="0.28" stroke="url(#LeftHemisphere)" stroke-width="4" stroke-linejoin="round" />
+
+      <!-- Right Brain Hemisphere Outline -->
+      <path d="M 8,-115
+               C 55,-115 92,-88 98,-48
+               C 122,-35 132,-5 122,25
+               C 130,55 110,88 78,96
+               C 62,115 28,118 8,102 Z"
+            fill="url(#RightHemisphere)" fill-opacity="0.28" stroke="url(#RightHemisphere)" stroke-width="4" stroke-linejoin="round" />
+
+      <!-- Left Hemisphere Neural Pathways -->
+      <g fill="none" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round">
+        <path d="M -8,-75 L -45,-75 L -68,-52" />
+        <path d="M -8,-25 L -52,-25 L -85,0 L -65,35" />
+        <path d="M -45,-75 L -52,-25 L -38,45 L -65,72" />
+        <path d="M -8,35 L -38,45" />
+      </g>
+      <!-- Left Nodes -->
+      <circle cx="-45" cy="-75" r="6" fill="#f3e8ff" />
+      <circle cx="-68" cy="-52" r="5" fill="#c084fc" />
+      <circle cx="-52" cy="-25" r="7" fill="#f3e8ff" />
+      <circle cx="-85" cy="0" r="6" fill="#c084fc" />
+      <circle cx="-65" cy="35" r="5" fill="#f3e8ff" />
+      <circle cx="-38" cy="45" r="6" fill="#c084fc" />
+      <circle cx="-65" cy="72" r="5" fill="#f3e8ff" />
+
+      <!-- Right Hemisphere Circuit Pathways -->
+      <g fill="none" stroke="#bae6fd" stroke-width="3" stroke-linecap="round">
+        <path d="M 8,-75 L 45,-75 L 68,-52" />
+        <path d="M 8,-25 L 52,-25 L 85,0 L 65,35" />
+        <path d="M 45,-75 L 52,-25 L 38,45 L 65,72" />
+        <path d="M 8,35 L 38,45" />
+      </g>
+      <!-- Right Nodes -->
+      <circle cx="45" cy="-75" r="6" fill="#e0f2fe" />
+      <circle cx="68" cy="-52" r="5" fill="#38bdf8" />
+      <circle cx="52" cy="-25" r="7" fill="#e0f2fe" />
+      <circle cx="85" cy="0" r="6" fill="#38bdf8" />
+      <circle cx="65" cy="35" r="5" fill="#e0f2fe" />
+      <circle cx="38" cy="45" r="6" fill="#38bdf8" />
+      <circle cx="65" cy="72" r="5" fill="#e0f2fe" />
+
+      <!-- Central Corpus Callosum Bridge -->
+      <line x1="-8" y1="-75" x2="8" y2="-75" stroke="#ffffff" stroke-width="3" />
+      <line x1="-8" y1="-25" x2="8" y2="-25" stroke="#ffffff" stroke-width="3" />
+      <line x1="-8" y1="35" x2="8" y2="35" stroke="#ffffff" stroke-width="3" />
+    </g>
+
+    <!-- Open "Codex" Knowledge Book Base Under the Brain -->
+    <g transform="translate(0, 105)">
+      <!-- Left Book Page -->
+      <path d="M 0,10 Q -55,-12 -115,5 L -115,45 Q -55,28 0,50 Z" fill="#1e1b4b" stroke="#c084fc" stroke-width="3" stroke-linejoin="round" />
+      <!-- Right Book Page -->
+      <path d="M 0,10 Q 55,-12 115,5 L 115,45 Q 55,28 0,50 Z" fill="#0f2942" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round" />
+      <!-- Page Lines -->
+      <path d="M -22,16 Q -60,4 -95,15" fill="none" stroke="#c084fc" stroke-width="2" opacity="0.7" />
+      <path d="M -22,28 Q -60,16 -95,27" fill="none" stroke="#c084fc" stroke-width="2" opacity="0.7" />
+      <path d="M 22,16 Q 60,4 95,15" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.7" />
+      <path d="M 22,28 Q 60,16 95,27" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.7" />
+
+      <!-- Verified Knowledge Gem at Spine -->
+      <polygon points="0,-6 14,10 0,26 -14,10" fill="#10b981" stroke="#a7f3d0" stroke-width="2" />
+    </g>
+  </g>
+</svg>

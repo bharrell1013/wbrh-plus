@@ -1,21 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { logSocialLinkClick } from "../firebaseUtils";
-// import { getProjects } from "../firebaseUtils"; // Uncomment this in your actual project
-
-// --- MOCK DATA FOR PREVIEW PURPOSES (DELETE THIS IN YOUR PROJECT) ---
-const getProjects = async () => {
-  // Simulating the fetch delay
-  await new Promise((resolve) => setTimeout(resolve, 500));
-  return [
-    {
-      links: {
-        collectr:
-          "https://app.getcollectr.com/showcase/profile/84112572-7e99-40a4-b038-d0c01f122005",
-      },
-    },
-  ];
-};
-// -------------------------------------------------------------------
+import { logSocialLinkClick, getProjects } from "../firebaseUtils";
 
 const AboutMePage = () => {
   const [collectrLink, setCollectrLink] = useState(
@@ -41,29 +25,45 @@ const AboutMePage = () => {
   const skills = [
     {
       category: "Languages",
-      items: ["Java", "JavaScript", "C#", "C++", "C", "Python", "SQL"],
+      items: [
+        "C#",
+        "JavaScript / JSX",
+        "Python",
+        "SQL",
+        "Java",
+        "C++",
+        "C",
+        "PowerShell",
+        "SASS / CSS",
+      ],
     },
     {
       category: "Frameworks & Libraries",
       items: [
-        "React",
-        "React Native",
-        "ASP.NET MVC 5",
-        ".NET MAUI",
+        "React 18",
+        ".NET MAUI (.NET 10)",
+        "Blazor / Razor",
+        "ASP.NET MVC / Web API",
+        "Dapper",
+        "Entity Framework",
         "Kendo UI",
-        "jQuery",
+        "dhtmlxGantt",
+        "React Native",
         "Tailwind CSS",
       ],
     },
     {
-      category: "Tools & DevOps",
+      category: "Tools, APIs & DevOps",
       items: [
+        "SQL Server",
         "Git",
         "Azure DevOps",
-        "Webpack",
-        "Gulp",
-        "Babel",
-        "Figma",
+        "DocuSign API",
+        "Bing Maps",
+        "EPPlus & Aspose.PDF",
+        "JSZip",
+        "Codex Hooks & Automations",
+        "Webpack & Gulp",
         "Visual Studio",
       ],
     },
@@ -97,9 +97,11 @@ const AboutMePage = () => {
             I’m{" "}
             <span className="font-semibold text-blue-400">Bailey Harrell</span>,
             a Fullstack Software Engineer at D.R. Horton. I like building things
-            that feel thoughtful, polished, and alive. Whether I’m refactoring
-            legacy code into a modern React app or shaping out a .NET MAUI
-            feature from scratch, what keeps me hooked is the{" "}
+            that feel thoughtful, polished, and alive. Whether I’m engineering
+            enterprise scheduling and 5,000-lot transactional data workflows,
+            modernizing legacy web platforms in React, or shipping cross-platform
+            .NET MAUI Blazor Hybrid mobile features from scratch, what keeps me
+            hooked is the{" "}
             <span className="text-blue-400 font-semibold">
               creative problem-solving
             </span>
@@ -138,7 +140,7 @@ const AboutMePage = () => {
         {/* Skills Bubbles */}
         <div className="mb-12">
           <h2 className="text-2xl font-bold text-white mb-6 drop-shadow-md">
-            Skills & Expertise
+            Skills &amp; Expertise
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {skills.map(({ category, items }) => (
@@ -179,7 +181,7 @@ const AboutMePage = () => {
               <div className="mt-4 pt-4 border-t border-gray-700/50">
                 <p className="font-medium text-white">Tracks</p>
                 <p className="text-sm text-gray-300">
-                  Software Engineering & Algorithmic Foundations
+                  Software Engineering &amp; Algorithmic Foundations
                 </p>
                 <p className="font-medium text-white mt-2">Minor</p>
                 <p className="text-sm text-gray-300">Film and Video Studies</p>

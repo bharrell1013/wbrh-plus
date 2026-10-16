@@ -12,7 +12,7 @@ const ProjectTile = ({ project }) => {
   return (
     <Link
       to={`/project/${project.id}`}
-      className="block relative w-full transition-all duration-300 ease-in-out z-10 hover:z-20 hover:scale-105"
+      className="group/tile block relative w-full transition-all duration-300 ease-in-out z-10 hover:z-20 hover:scale-105"
       onClick={() => logProjectClick(project)}
     >
       <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-[#1e2129] shadow-lg hover:shadow-[0_40px_58px_-16px_rgba(0,0,0,0.8)] border-[3px] border-[rgba(249,249,249,0.1)] md:group-hover:border-[#00b4d8]/40 hover:!border-[#00b4d8] transition-all duration-300">
@@ -20,20 +20,22 @@ const ProjectTile = ({ project }) => {
           <img
             src={project.imageUrl || "/api/placeholder/400/225"}
             alt={project.title}
+            loading="lazy"
+            decoding="async"
             className={`absolute w-full h-full ${
               needsContain ? "object-contain" : "object-cover"
             }`}
           />
           {/* Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 md:opacity-0 md:hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent opacity-90 group-hover/tile:opacity-100 transition-opacity duration-300" />
 
           {/* Content Overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 opacity-100 md:opacity-0 md:hover:opacity-100 transition-opacity duration-300 z-10">
-            <h3 className="text-white font-bold text-xs md:text-sm line-clamp-2 leading-tight mb-0 break-words">
+          <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-10">
+            <h3 className="text-white font-bold text-xs md:text-sm line-clamp-2 leading-tight mb-0 break-words drop-shadow">
               {project.title}
             </h3>
             {project.technologies && (
-              <div className="hidden md:flex flex-wrap gap-1.5 mt-2">
+              <div className="hidden md:flex flex-wrap gap-1.5 mt-2 max-h-0 opacity-0 overflow-hidden group-hover/tile:max-h-20 group-hover/tile:opacity-100 transition-all duration-300">
                 {project.technologies.slice(0, 3).map((tech) => (
                   <span
                     key={tech}

@@ -2,7 +2,11 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getCategoryByDocId, getProjects } from "../firebaseUtils";
-import { localCategories, localProjects } from "../data/localProjects";
+import {
+  localCategories,
+  localProjects,
+  featureCaseStudies,
+} from "../data/localProjects";
 import ProjectTile from "../components/ProjectTile";
 
 const CategoryPage = () => {
@@ -15,12 +19,10 @@ const CategoryPage = () => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        console.log("Attempting to fetch category with ID:", categoryId);
 
         // 1. Check local categories first
         const localCategory = localCategories.find((c) => c.id === categoryId);
         if (localCategory) {
-          console.log("Found local category:", localCategory);
           setCategory(localCategory);
 
           if (categoryId === "professional") {
@@ -52,12 +54,10 @@ const CategoryPage = () => {
         // 2. Fallback to Firebase
         // Fetch category details using the document ID
         const categoryData = await getCategoryByDocId(categoryId);
-        console.log("Retrieved category data:", categoryData);
         setCategory(categoryData);
 
         // Fetch projects for this category
         const projectsData = await getProjects(categoryId);
-        console.log("Retrieved projects:", projectsData);
         setProjects(projectsData);
       } catch (error) {
         console.error("Error fetching category data:", error);
@@ -108,21 +108,27 @@ const CategoryPage = () => {
 
       {/* Projects Grid */}
       <div className="max-w-7xl mx-auto px-8 py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
             <div
               key={project.id}
-              className="group transition-transform hover:scale-105"
+              className="group transition-transform hover:scale-[1.02]"
             >
               <ProjectTile project={project} />
-              <div className="mt-2">
-                <h3 className="text-white font-medium text-sm truncate">
+              <div className="mt-2.5">
+                <h3 className="text-white font-semibold text-base truncate">
                   {project.title}
                 </h3>
-                {project.createdAt && (
-                  <div className="text-gray-400 text-xs">
-                    {new Date(project.createdAt).getFullYear()}
+                {project.subtitle ? (
+                  <div className="text-gray-400 text-xs truncate mt-0.5">
+                    {project.subtitle}
                   </div>
+                ) : (
+                  project.createdAt && (
+                    <div className="text-gray-400 text-xs mt-0.5">
+                      {new Date(project.createdAt).getFullYear()}
+                    </div>
+                  )
                 )}
               </div>
             </div>
@@ -134,6 +140,52 @@ const CategoryPage = () => {
             <p className="text-gray-400 text-lg mb-4">
               No projects found in this category
             </p>
+          </div>
+        )}
+
+        {/* Standalone Feature Case Studies on Professional Experience Page */}
+        {categoryId === "professional" && featureCaseStudies.length > 0 && (
+          <div className="mt-16 pt-12 border-t border-gray-800">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+              Standalone Feature Case Studies
+            </h2>
+            <p className="text-gray-400 mb-8">
+              Deep-dive architectural breakdowns of cross-platform workflows
+              engineered at D.R. Horton.
+            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {featureCaseStudies.map((cs) => (
+                <div
+                  key={cs.id}
+                  className="bg-[#181b24] border border-gray-800 hover:border-sky-500/40 transition-colors rounded-xl p-6 space-y-4 shadow-lg"
+                >
+                  <div>
+                    <div className="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">
+                      {cs.subtitle}
+                    </div>
+                    <h3 className="text-xl font-bold text-white">{cs.title}</h3>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
+                      Problem
+                    </h4>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      {cs.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                      Architecture &amp; Implementation
+                    </h4>
+                    <ul className="list-disc pl-5 space-y-1.5 text-gray-300 text-sm leading-relaxed">
+                      {cs.architecture.map((point, index) => (
+                        <li key={index}>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
       </div>

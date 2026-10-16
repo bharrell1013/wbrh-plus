@@ -1,4 +1,4 @@
-// src/firebase/utils.js
+// src/firebaseUtils.js
 import {
   collection,
   getDocs,
@@ -11,6 +11,12 @@ import {
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { db, storage, analytics } from "./firebaseConfig";
 import { logEvent } from "firebase/analytics";
+
+// Simple in-memory cache to avoid redundant Firestore reads across page navigations
+let cachedAllProjects = null;
+let pendingAllProjectsPromise = null;
+let cachedCategories = null;
+let pendingCategoriesPromise = null;
 
 // Analytics Helpers
 export const logAnalyticsEvent = (eventName, params = {}) => {
@@ -65,12 +71,34 @@ export const getProjects = async (categoryId = null) => {
     const projectsRef = collection(db, "projects");
 
     if (!categoryId) {
-      const snapshot = await getDocs(projectsRef);
-      return snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-      }));
+      if (cachedAllProjects) {
+        return cachedAllProjects;
+      }
+      if (!pendingAllProjectsPromise) {
+        pendingAllProjectsPromise = getDocs(projectsRef)
+          .then((snapshot) => {
+            const results = snapshot.docs.map((docSnap) => ({
+              id: docSnap.id,
+              ...docSnap.data(),
+              createdAt: docSnap.data().createdAt?.toDate(),
+            }));
+            cachedAllProjects = results;
+            return results;
+          })
+          .finally(() => {
+            pendingAllProjectsPromise = null;
+          });
+      }
+      return await pendingAllProjectsPromise;
+    }
+
+    // If all projects are already cached in memory, filter locally to save Firestore reads
+    if (cachedAllProjects) {
+      return cachedAllProjects.filter(
+        (p) =>
+          p.categoryId === categoryId ||
+          (Array.isArray(p.categoryIds) && p.categoryIds.includes(categoryId))
+      );
     }
 
     // Query both categoryId (legacy/primary) and categoryIds (multi-category)
@@ -85,12 +113,12 @@ export const getProjects = async (categoryId = null) => {
     // Merge and dedupe results
     const projectMap = new Map();
 
-    const processDoc = (doc) => {
-      if (!projectMap.has(doc.id)) {
-        projectMap.set(doc.id, {
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate(),
+    const processDoc = (docSnap) => {
+      if (!projectMap.has(docSnap.id)) {
+        projectMap.set(docSnap.id, {
+          id: docSnap.id,
+          ...docSnap.data(),
+          createdAt: docSnap.data().createdAt?.toDate(),
         });
       }
     };
@@ -107,6 +135,11 @@ export const getProjects = async (categoryId = null) => {
 
 export const getProject = async (projectId) => {
   try {
+    if (cachedAllProjects) {
+      const found = cachedAllProjects.find((p) => p.id === projectId);
+      if (found) return found;
+    }
+
     const docRef = doc(db, "projects", projectId);
     const docSnap = await getDoc(docRef);
 
@@ -156,6 +189,7 @@ export const addProject = async (projectData, imageFile, zipFile) => {
       createdAt: new Date(),
     });
 
+    cachedAllProjects = null;
     return docRef.id;
   } catch (error) {
     console.error("Error adding project:", error);
@@ -191,11 +225,25 @@ export const uploadZipFile = async (zipFile, fileName) => {
 // Categories
 export const getCategories = async () => {
   try {
-    const snapshot = await getDocs(collection(db, "categories"));
-    return snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
+    if (cachedCategories) {
+      return [...cachedCategories];
+    }
+    if (!pendingCategoriesPromise) {
+      pendingCategoriesPromise = getDocs(collection(db, "categories"))
+        .then((snapshot) => {
+          const results = snapshot.docs.map((docSnap) => ({
+            id: docSnap.id,
+            ...docSnap.data(),
+          }));
+          cachedCategories = results;
+          return results;
+        })
+        .finally(() => {
+          pendingCategoriesPromise = null;
+        });
+    }
+    const list = await pendingCategoriesPromise;
+    return [...list];
   } catch (error) {
     console.error("Error getting categories:", error);
     return [];
@@ -204,6 +252,11 @@ export const getCategories = async () => {
 
 export const getCategory = async (categoryId) => {
   try {
+    if (cachedCategories) {
+      const found = cachedCategories.find((c) => c.id === categoryId);
+      if (found) return found;
+    }
+
     const docRef = doc(db, "categories", categoryId);
     const docSnap = await getDoc(docRef);
 
@@ -222,6 +275,11 @@ export const getCategory = async (categoryId) => {
 
 export const getCategoryByDocId = async (docId) => {
   try {
+    if (cachedCategories) {
+      const found = cachedCategories.find((c) => c.id === docId);
+      if (found) return found;
+    }
+
     const docRef = doc(db, "categories", docId);
     const docSnap = await getDoc(docRef);
 
@@ -236,67 +294,5 @@ export const getCategoryByDocId = async (docId) => {
   } catch (error) {
     console.error("Error getting category:", error);
     return null;
-  }
-};
-
-// Sample function to populate initial data
-export const populateInitialData = async () => {
-  try {
-    // Add categories
-    const categoriesData = [
-      {
-        id: "react",
-        title: "React Projects",
-        description: "Web applications built with React",
-        bannerImage: "url-to-banner-image",
-      },
-      {
-        id: "native",
-        title: "React Native Projects",
-        description: "Mobile applications built with React Native",
-        bannerImage: "url-to-banner-image",
-      },
-      // Add more categories as needed
-    ];
-
-    // Add sample projects
-    const projectsData = [
-      {
-        title: "E-commerce Dashboard",
-        description: "A full-featured admin dashboard",
-        categoryId: "react",
-        technologies: ["React", "Firebase", "Tailwind CSS"],
-        images: [],
-        features: [
-          "Real-time data updates",
-          "Interactive charts",
-          "Responsive design",
-        ],
-        links: {
-          github: "https://github.com/username/project",
-          live: "https://project-demo.com",
-        },
-      },
-      // Add more projects as needed
-    ];
-
-    // Add categories
-    for (const category of categoriesData) {
-      const { id, ...categoryData } = category;
-      await addDoc(collection(db, "categories"), categoryData);
-    }
-
-    // Add projects
-    for (const project of projectsData) {
-      await addDoc(collection(db, "projects"), {
-        ...project,
-        createdAt: new Date(),
-      });
-    }
-
-    console.log("Initial data populated successfully");
-  } catch (error) {
-    console.error("Error populating initial data:", error);
-    throw error;
   }
 };
