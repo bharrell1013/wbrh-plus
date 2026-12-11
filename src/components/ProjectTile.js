@@ -74,7 +74,7 @@ const ProjectTile = ({ project, sourceSection = "project_grid" }) => {
         <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5">
           {project.categoryId === "professional" ? (
             <span className="px-2 py-0.5 rounded bg-[#090b13]/80 backdrop-blur-md border border-[#38bdf8]/40 text-[10px] font-bold uppercase tracking-wider text-[#38bdf8]">
-              D.R. Horton
+              {project.company || "Enterprise"}
             </span>
           ) : (
             projectYear && (

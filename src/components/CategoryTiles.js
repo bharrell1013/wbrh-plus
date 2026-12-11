@@ -19,7 +19,7 @@ const getHubConfig = (category) => {
   if (id === "professional" || title.includes("professional")) {
     return {
       label: "Professional",
-      sublabel: "D.R. Horton · Enterprise",
+      sublabel: "Enterprise Engineering",
       icon: Briefcase,
       accentGradient: "from-[#00b4d8]/25 via-[#0284c7]/10 to-transparent",
       iconColor: "text-[#38bdf8]",

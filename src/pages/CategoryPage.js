@@ -1,7 +1,7 @@
 // pages/CategoryPage.js
 import React, { useState, useEffect } from "react";
 import { useParams, Link, useLocation } from "react-router-dom";
-import { ArrowLeft, Layers, Cpu, ExternalLink } from "lucide-react";
+import { ArrowLeft, Layers, Cpu, ExternalLink, Briefcase } from "lucide-react";
 import {
   getCategoryByDocId,
   getProjects,
@@ -13,6 +13,7 @@ import {
   localCategories,
   localProjects,
   featureCaseStudies,
+  currentRole,
 } from "../data/localProjects";
 import { sanitizeAssetUrl } from "../utils/security";
 import ProjectTile from "../components/ProjectTile";
@@ -173,6 +174,62 @@ const CategoryPage = () => {
 
       {/* Projects Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-8 md:py-10">
+        {/* Current Role Spotlight on Professional Experience Page */}
+        {categoryId === "professional" && currentRole && (
+          <div className="mb-10 md:mb-12 relative overflow-hidden bg-gradient-to-br from-[#1b243b]/95 via-[#13192b]/95 to-[#0e1220]/95 rounded-2xl p-5 sm:p-7 md:p-8 border border-[#38bdf8]/30 disney-card-shadow">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#38bdf8]/60 to-transparent" />
+            <div className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#00b4d8]/12 blur-3xl" />
+
+            <div className="relative z-10 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-[0.14em]">
+                  <Briefcase size={12} />
+                  Current Role
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                  Present
+                </span>
+              </div>
+
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  {currentRole.company}
+                </h2>
+                <p className="text-[#38bdf8] text-sm md:text-base font-semibold mt-0.5">
+                  {currentRole.title} · Enterprise Java Web Applications
+                </p>
+              </div>
+
+              <p className="text-gray-200 text-sm sm:text-base leading-relaxed max-w-3xl">
+                {currentRole.summary}
+              </p>
+
+              <div className="pt-1 flex flex-wrap gap-2">
+                {currentRole.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 bg-white/[0.06] border border-white/15 rounded-lg text-xs font-semibold text-gray-100"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {categoryId === "professional" && (
+          <div className="mb-6">
+            <h2 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+              Prior Enterprise Portfolio — D.R. Horton
+            </h2>
+            <p className="text-gray-400 text-sm mt-1">
+              Selected enterprise platforms and modules engineered in my
+              previous role at D.R. Horton.
+            </p>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-7 md:gap-y-8">
           {projects.map((project) => (
             <div key={project.id}>

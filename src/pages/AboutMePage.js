@@ -45,11 +45,11 @@ const AboutMePage = () => {
       category: "Languages",
       icon: Code2,
       items: [
+        "Java",
+        "SQL",
         "C#",
         "JavaScript / JSX",
         "Python",
-        "SQL",
-        "Java",
         "C++",
         "C",
         "PowerShell",
@@ -60,6 +60,11 @@ const AboutMePage = () => {
       category: "Frameworks & Libraries",
       icon: Layers,
       items: [
+        "Struts",
+        "Thymeleaf",
+        "XMLC",
+        "Lombok",
+        "JUnit",
         "React 18",
         ".NET MAUI (.NET 10)",
         "Blazor / Razor",
@@ -67,25 +72,26 @@ const AboutMePage = () => {
         "Dapper",
         "Entity Framework",
         "Kendo UI",
-        "dhtmlxGantt",
         "React Native",
         "Tailwind CSS",
       ],
     },
     {
-      category: "Tools, APIs & DevOps",
+      category: "Platforms, DB & DevOps",
       icon: Wrench,
       items: [
+        "WildFly",
+        "Oracle Database",
+        "Docker Compose",
+        "GitHub",
+        "Jira",
+        "Datadog",
         "SQL Server",
         "Git",
         "Azure DevOps",
         "DocuSign API",
         "Bing Maps",
-        "EPPlus & Aspose.PDF",
-        "JSZip",
-        "Codex Hooks & Automations",
         "Webpack & Gulp",
-        "Visual Studio",
       ],
     },
   ];
@@ -146,9 +152,9 @@ const AboutMePage = () => {
 
             <div>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.07em] sm:tracking-[0.14em] whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.14em] whitespace-nowrap">
                   <Briefcase size={12} className="flex-shrink-0" />
-                  <span>Fullstack Software Engineer · D.R. Horton</span>
+                  <span>Software Engineer · Apex Capital Corp</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.06] border border-white/10 text-gray-300 text-[11px] font-bold">
                   Purdue CS &apos;25
@@ -192,12 +198,13 @@ const AboutMePage = () => {
             <p>
               I’m{" "}
               <span className="font-bold text-[#38bdf8]">Bailey Harrell</span>,
-              a Fullstack Software Engineer at D.R. Horton. I like building
-              things that feel thoughtful, polished, and alive. Whether I’m
-              engineering enterprise scheduling and 5,000-lot transactional data
-              workflows, modernizing legacy web platforms in React, or shipping
-              cross-platform .NET MAUI Blazor Hybrid mobile features from
-              scratch, what keeps me hooked is the{" "}
+              a Software Engineer at{" "}
+              <span className="font-semibold text-white">Apex Capital Corp</span>.
+              I like building things that feel thoughtful, polished, and alive.
+              Whether I’m engineering enterprise Java web applications on WildFly
+              backed by Oracle Database, modernizing full-stack web platforms in
+              React, or shipping cross-platform .NET MAUI Blazor Hybrid mobile
+              workflows, what keeps me hooked is the{" "}
               <span className="text-[#38bdf8] font-semibold">
                 creative problem-solving
               </span>

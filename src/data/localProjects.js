@@ -26,11 +26,33 @@ export const featureCaseStudies = [
   }
 ];
 
+export const currentRole = {
+  company: 'Apex Capital Corp',
+  title: 'Software Engineer',
+  summary:
+    'Building and maintaining enterprise Java web applications deployed on WildFly and backed by Oracle Database, with automated JUnit test coverage, Docker Compose local orchestration, GitHub workflows, Jira sprint delivery, and Datadog production observability.',
+  technologies: [
+    'Java',
+    'WildFly',
+    'Oracle Database',
+    'Struts',
+    'Thymeleaf',
+    'XMLC',
+    'Lombok',
+    'JUnit',
+    'GitHub',
+    'Docker Compose',
+    'Jira',
+    'Datadog'
+  ]
+};
+
 export const localProjects = [
   {
     id: 'job-scheduling-land-development',
+    company: 'D.R. Horton',
     title: 'Job Scheduling — Land Development',
-    role: 'Application Developer I · D.R. Horton',
+    role: 'Prior Role · Application Developer I · D.R. Horton',
     subtitle: 'Enterprise Web Application · Full-Stack Feature Engineering',
     description:
       "Engineered six core scheduling, bulk data processing, PDF reporting, cost-code, and approval workflow modules within D.R. Horton's Land Development platform.",
@@ -65,9 +87,10 @@ export const localProjects = [
   },
   {
     id: 'drh-mobile-app',
+    company: 'D.R. Horton',
     aliases: ['customer-portal-mobile', 'customer-portal-apis-mobile-integration'],
     title: 'Customer Portal Mobile',
-    role: 'Application Developer I · D.R. Horton',
+    role: 'Prior Role · Application Developer I · D.R. Horton',
     subtitle: 'Cross-Platform Mobile Application (.NET 10 / .NET MAUI Blazor Hybrid & Web API)',
     description:
       "Built major homebuyer and homeowner workflows in D.R. Horton's .NET MAUI Blazor Hybrid (.NET 10) mobile application and backend Web API layer, including an end-to-end resumable home-purchase wizard, DocuSign integration, QR/app-link routing, and warranty management.",
@@ -115,9 +138,10 @@ export const localProjects = [
   },
   {
     id: 'drh-customer-portal',
+    company: 'D.R. Horton',
     aliases: ['customer-portal-web'],
     title: 'D.R. Horton Customer Portal',
-    role: 'Application Developer I · D.R. Horton',
+    role: 'Prior Role · Application Developer I · D.R. Horton',
     subtitle: 'Consumer Web Platform · Full-Stack Frontend & Backend Modernization',
     description:
       "Delivered interactive geographic home search with Bing Maps, construction photo galleries with bulk ZIP downloads, and backend Web API orchestration across inventory, warranty, and notification systems for D.R. Horton's customer-facing portal.",
@@ -168,8 +192,9 @@ export const localProjects = [
   },
   {
     id: 'codex-brain-knowledge-automation',
+    company: 'D.R. Horton',
     title: 'Codex Brain — Engineering Knowledge Automation',
-    role: 'Application Developer I · D.R. Horton',
+    role: 'Prior Role · Application Developer I · D.R. Horton',
     subtitle: 'AI-Assisted Developer Tooling & Knowledge Architecture',
     description:
       'Created an automated engineering knowledge system that captures development sessions, validates architectural context, and promotes verified insights into durable documentation.',
@@ -196,8 +221,9 @@ export const localProjects = [
   },
   {
     id: 'drh-warranty-system',
+    company: 'D.R. Horton',
     title: 'Warranty System Modernization',
-    role: 'Application Developer I · D.R. Horton',
+    role: 'Prior Role · Application Developer I · D.R. Horton',
     subtitle: 'Enterprise Web Application · Legacy Migration to React',
     description:
       'Transformed legacy jQuery-based customer care and warranty management system into a modern React 18 application.',
@@ -225,7 +251,8 @@ export const localCategories = [
   {
     id: 'professional',
     title: 'Professional Experience',
-    description: 'Enterprise full-stack, mobile, and developer tooling engineering at D.R. Horton',
+    description:
+      'Enterprise full-stack Java, .NET, React, and mobile software engineering — currently at Apex Capital Corp, with prior enterprise work at D.R. Horton',
     order: 0
   },
   {

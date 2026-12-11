@@ -151,7 +151,9 @@ const HeroSlider = ({ projects = [] }) => {
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.12em] sm:tracking-[0.14em]">
                         <Sparkles size={11} />
                         {isProfessional
-                          ? "D.R. Horton · Enterprise"
+                          ? project.company
+                            ? `${project.company} · Enterprise`
+                            : "Enterprise Engineering"
                           : "WBRH+ Featured"}
                       </span>
                       {projectYear && (
