@@ -1,12 +1,19 @@
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
-import { logNavigationClick, logSocialLinkClick } from "../firebaseUtils";
+import {
+  logNavigationClick,
+  logSocialLinkClick,
+  usePageAnalytics,
+} from "../firebaseUtils";
 
 const Layout = ({ children }) => {
   const { pathname } = useLocation();
 
-  // Scroll to top smoothly on route changes
+  // Automatic SPA page_view, active duration, and scroll depth tracking
+  usePageAnalytics();
+
+  // Scroll to top on route changes
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
@@ -17,11 +24,11 @@ const Layout = ({ children }) => {
       <main className="flex-grow">{children}</main>
 
       {/* Disney+ Style Platform Footer */}
-      <footer className="mt-20 bg-[#090b13] border-t border-white/[0.06] py-10 px-6 md:px-12 text-center text-gray-400">
+      <footer className="mt-14 md:mt-20 bg-[#090b13] border-t border-white/[0.06] py-9 md:py-10 px-5 md:px-12 text-center text-gray-400">
         <div className="max-w-5xl mx-auto flex flex-col items-center space-y-5">
           <Link
             to="/"
-            onClick={() => logNavigationClick("Footer Logo", "/")}
+            onClick={() => logNavigationClick("WBRH+ Logo", "/", "footer")}
             className="group relative inline-flex items-center select-none"
           >
             <span
@@ -33,11 +40,11 @@ const Layout = ({ children }) => {
             <span className="text-xl font-light text-[#38bdf8] ml-0.5">+</span>
           </Link>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-gray-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-6 gap-y-2.5 text-xs font-medium text-gray-400">
             <Link
               to="/"
               className="hover:text-white transition-colors"
-              onClick={() => logNavigationClick("Footer Home", "/")}
+              onClick={() => logNavigationClick("Home", "/", "footer")}
             >
               Home
             </Link>
@@ -46,8 +53,9 @@ const Layout = ({ children }) => {
               className="hover:text-white transition-colors"
               onClick={() =>
                 logNavigationClick(
-                  "Footer Professional",
-                  "/category/professional"
+                  "Professional Experience",
+                  "/category/professional",
+                  "footer"
                 )
               }
             >
@@ -57,7 +65,11 @@ const Layout = ({ children }) => {
               to="/category/personal"
               className="hover:text-white transition-colors"
               onClick={() =>
-                logNavigationClick("Footer Personal", "/category/personal")
+                logNavigationClick(
+                  "Personal Projects",
+                  "/category/personal",
+                  "footer"
+                )
               }
             >
               Personal Projects
@@ -65,14 +77,16 @@ const Layout = ({ children }) => {
             <Link
               to="/film-minor"
               className="hover:text-white transition-colors"
-              onClick={() => logNavigationClick("Footer Film", "/film-minor")}
+              onClick={() =>
+                logNavigationClick("Film Minor", "/film-minor", "footer")
+              }
             >
               Film Minor
             </Link>
             <Link
               to="/about"
               className="hover:text-white transition-colors"
-              onClick={() => logNavigationClick("Footer About", "/about")}
+              onClick={() => logNavigationClick("About Me", "/about", "footer")}
             >
               About Me
             </Link>
@@ -83,8 +97,9 @@ const Layout = ({ children }) => {
               className="hover:text-white transition-colors"
               onClick={() =>
                 logSocialLinkClick(
-                  "LinkedIn (Footer)",
-                  "https://www.linkedin.com/in/william-bailey-rankin-harrell/"
+                  "LinkedIn",
+                  "https://www.linkedin.com/in/william-bailey-rankin-harrell/",
+                  "footer"
                 )
               }
             >
@@ -97,8 +112,9 @@ const Layout = ({ children }) => {
               className="hover:text-white transition-colors"
               onClick={() =>
                 logSocialLinkClick(
-                  "GitHub (Footer)",
-                  "https://github.com/bharrell1013"
+                  "GitHub",
+                  "https://github.com/bharrell1013",
+                  "footer"
                 )
               }
             >
@@ -108,7 +124,7 @@ const Layout = ({ children }) => {
               to="/privacy-policy"
               className="hover:text-white transition-colors"
               onClick={() =>
-                logNavigationClick("Footer Privacy", "/privacy-policy")
+                logNavigationClick("Privacy Policy", "/privacy-policy", "footer")
               }
             >
               Privacy Policy

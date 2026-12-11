@@ -1,17 +1,25 @@
 // pages/CategoryPage.js
 import React, { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import { ArrowLeft, Layers, Cpu, ExternalLink } from "lucide-react";
-import { getCategoryByDocId, getProjects } from "../firebaseUtils";
+import {
+  getCategoryByDocId,
+  getProjects,
+  reportResolvedPageView,
+  logNavigationClick,
+  logProjectClick,
+} from "../firebaseUtils";
 import {
   localCategories,
   localProjects,
   featureCaseStudies,
 } from "../data/localProjects";
+import { sanitizeAssetUrl } from "../utils/security";
 import ProjectTile from "../components/ProjectTile";
 
 const CategoryPage = () => {
   const { categoryId } = useParams();
+  const { pathname } = useLocation();
   const [category, setCategory] = useState(null);
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -65,10 +73,22 @@ const CategoryPage = () => {
     fetchData();
   }, [categoryId]);
 
+  // Report human-readable category page title to Firebase Analytics
+  useEffect(() => {
+    if (category?.title) {
+      reportResolvedPageView({
+        pagePath: pathname,
+        pageTitle: `Category: ${category.title}`,
+        documentTitle: `${category.title} | WBRH+`,
+        pageSection: "category",
+      });
+    }
+  }, [category, pathname]);
+
   if (loading) {
     return (
-      <div className="min-h-screen pt-24 px-6 md:px-12 max-w-7xl mx-auto space-y-8 animate-pulse">
-        <div className="h-44 rounded-2xl bg-white/[0.04] border border-white/10" />
+      <div className="min-h-screen pt-20 md:pt-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto space-y-6 md:space-y-8 animate-pulse">
+        <div className="h-40 md:h-44 rounded-2xl bg-white/[0.04] border border-white/10" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(6)].map((_, i) => (
             <div
@@ -89,6 +109,9 @@ const CategoryPage = () => {
         </h1>
         <Link
           to="/"
+          onClick={() =>
+            logNavigationClick("Back to Home (Not Found)", "/", "breadcrumb")
+          }
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#090b13] font-bold text-sm hover:bg-[#38bdf8] transition-colors"
         >
           <ArrowLeft size={16} />
@@ -98,6 +121,8 @@ const CategoryPage = () => {
     );
   }
 
+  const safeBannerImage = sanitizeAssetUrl(category.bannerImage);
+
   return (
     <div className="min-h-screen pt-16">
       {/* Disney+ Collection Hero Header */}
@@ -105,39 +130,41 @@ const CategoryPage = () => {
         {/* Ambient Radial Spotlight */}
         <div className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[300px] rounded-full bg-[#00b4d8]/15 blur-3xl" />
 
-        {category.bannerImage && (
+        {safeBannerImage && (
           <img
-            src={category.bannerImage}
+            src={safeBannerImage}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 w-56 h-56 object-contain opacity-15 blur-[1px] hidden lg:block"
           />
         )}
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-10 pb-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-7 pb-8 md:pt-10 md:pb-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white mb-5 transition-colors"
+            onClick={() => logNavigationClick("Back to Home", "/", "breadcrumb")}
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white mb-4 md:mb-5 transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Back to Home</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+          <div className="flex flex-wrap items-center gap-2 mb-2.5 md:mb-3">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/15 border border-[#00b4d8]/35 text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-[0.14em]">
               <Layers size={12} />
               WBRH+ Hub
             </span>
             <span className="px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/10 text-xs font-semibold text-gray-300">
-              {projects.length} {projects.length === 1 ? "Project" : "Projects"}
+              {projects.length}{" "}
+              {projects.length === 1 ? "Project" : "Projects"}
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2.5">
+          <h1 className="text-[28px] sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2 md:mb-2.5 leading-tight">
             {category.title}
           </h1>
           {category.description && (
-            <p className="text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed">
+            <p className="text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed">
               {category.description}
             </p>
           )}
@@ -145,18 +172,21 @@ const CategoryPage = () => {
       </div>
 
       {/* Projects Grid */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 py-8 md:py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-7 md:gap-y-8">
           {projects.map((project) => (
             <div key={project.id}>
-              <ProjectTile project={project} />
+              <ProjectTile
+                project={project}
+                sourceSection={`category_grid_${categoryId}`}
+              />
             </div>
           ))}
         </div>
 
         {projects.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-20 bg-white/[0.02] rounded-2xl border border-white/10">
-            <p className="text-gray-400 text-lg">
+          <div className="flex flex-col items-center justify-center py-16 md:py-20 bg-white/[0.02] rounded-2xl border border-white/10">
+            <p className="text-gray-400 text-base md:text-lg">
               No projects found in this category
             </p>
           </div>
@@ -164,7 +194,7 @@ const CategoryPage = () => {
 
         {/* Standalone Feature Case Studies on Professional Experience Page */}
         {categoryId === "professional" && featureCaseStudies.length > 0 && (
-          <div className="mt-16 pt-12 border-t border-white/10">
+          <div className="mt-12 md:mt-16 pt-10 md:pt-12 border-t border-white/10">
             <div className="flex items-center gap-2.5 mb-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-extrabold uppercase tracking-[0.14em]">
                 <Cpu size={12} />
@@ -174,12 +204,12 @@ const CategoryPage = () => {
             <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-2 tracking-tight">
               Standalone Feature Case Studies
             </h2>
-            <p className="text-gray-400 mb-8 max-w-2xl text-sm md:text-base">
+            <p className="text-gray-400 mb-6 md:mb-8 max-w-2xl text-sm md:text-base">
               End-to-end architectural breakdowns of cross-platform systems
               engineered at D.R. Horton.
             </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
               {featureCaseStudies.map((cs) => {
                 const relatedProjects = (cs.relatedProjectIds || [])
                   .map((id) => localProjects.find((p) => p.id === id))
@@ -188,14 +218,14 @@ const CategoryPage = () => {
                 return (
                   <div
                     key={cs.id}
-                    className="bg-gradient-to-b from-[#1a1f30]/90 to-[#121521]/90 border border-white/10 hover:border-[#38bdf8]/50 transition-all duration-300 rounded-2xl p-6 md:p-7 flex flex-col justify-between space-y-5 disney-card-shadow"
+                    className="bg-gradient-to-b from-[#1a1f30]/90 to-[#121521]/90 border border-white/10 hover:border-[#38bdf8]/50 transition-all duration-300 rounded-2xl p-5 sm:p-6 md:p-7 flex flex-col justify-between space-y-5 disney-card-shadow"
                   >
                     <div className="space-y-4">
                       <div>
                         <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#38bdf8] mb-1.5">
                           {cs.subtitle}
                         </div>
-                        <h3 className="text-xl font-extrabold text-white leading-snug">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
                           {cs.title}
                         </h3>
                       </div>
@@ -233,7 +263,10 @@ const CategoryPage = () => {
                           <Link
                             key={rp.id}
                             to={`/project/${rp.id}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.06] hover:bg-[#38bdf8]/20 border border-white/10 hover:border-[#38bdf8]/40 text-xs font-semibold text-gray-200 hover:text-white transition-colors"
+                            onClick={() =>
+                              logProjectClick(rp, "related_case_study")
+                            }
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-[#38bdf8]/20 border border-white/10 hover:border-[#38bdf8]/40 text-xs font-semibold text-gray-200 hover:text-white transition-colors"
                           >
                             <span>{rp.title}</span>
                             <ExternalLink size={11} />

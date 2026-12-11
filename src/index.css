@@ -30,6 +30,13 @@ body {
   color: #f9f9f9;
   overflow-x: hidden;
   letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 h1, h2, h3, .font-display {

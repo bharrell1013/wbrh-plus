@@ -1,16 +1,18 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Shield } from "lucide-react";
+import { logNavigationClick } from "../firebaseUtils";
 
 const PrivacyPolicyPage = () => {
   return (
     <div className="min-h-screen pt-16 pb-12">
       {/* Header Banner */}
       <div className="relative overflow-hidden border-b border-white/[0.08] bg-gradient-to-b from-[#171d30]/90 via-[#101422] to-transparent">
-        <div className="max-w-4xl mx-auto px-6 md:px-8 pt-10 pb-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 pt-8 pb-8 md:pt-10 md:pb-10">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white mb-5 transition-colors"
+            onClick={() => logNavigationClick("Back to Home", "/", "breadcrumb")}
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-white mb-4 md:mb-5 transition-colors"
           >
             <ArrowLeft size={14} />
             <span>Back to Home</span>
@@ -33,8 +35,8 @@ const PrivacyPolicyPage = () => {
       </div>
 
       {/* Content Section */}
-      <div className="max-w-4xl mx-auto px-6 md:px-8 py-10">
-        <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 border border-white/10 rounded-2xl p-6 md:p-10 space-y-8 text-gray-300 leading-relaxed disney-card-shadow">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-10">
+        <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 border border-white/10 rounded-2xl p-5 sm:p-6 md:p-10 space-y-7 md:space-y-8 text-sm sm:text-base text-gray-300 leading-relaxed disney-card-shadow break-words">
           <div className="space-y-4">
             <p>
               This Privacy Policy describes Our policies and procedures on the

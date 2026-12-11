@@ -92,13 +92,13 @@ const HomePage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-20 px-4 md:px-12 max-w-[1600px] mx-auto space-y-8 animate-pulse">
-        <div className="w-full h-[420px] rounded-2xl bg-white/[0.04] border border-white/10" />
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div className="min-h-screen pt-20 px-4 md:px-12 max-w-[1600px] mx-auto space-y-6 md:space-y-8 animate-pulse">
+        <div className="w-full h-[440px] md:h-[460px] rounded-2xl bg-white/[0.04] border border-white/10" />
+        <div className="flex md:grid md:grid-cols-5 gap-3 md:gap-5 overflow-hidden">
           {[...Array(5)].map((_, i) => (
             <div
               key={i}
-              className="aspect-[16/9] rounded-xl bg-white/[0.04] border border-white/10"
+              className="flex-none w-[45vw] min-w-[158px] h-[116px] md:w-auto md:h-auto md:aspect-[16/9] rounded-xl bg-white/[0.04] border border-white/10"
             />
           ))}
         </div>

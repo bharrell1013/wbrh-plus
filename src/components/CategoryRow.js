@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import ProjectTile from "./ProjectTile";
+import { logCategoryClick } from "../firebaseUtils";
 
 const CategoryRow = ({ title, categoryId, projects = [] }) => {
   const rowRef = useRef(null);
@@ -38,11 +39,11 @@ const CategoryRow = ({ title, categoryId, projects = [] }) => {
   }, [projects]);
 
   return (
-    <section className="mb-8 relative group/row max-w-[1600px] mx-auto">
+    <section className="mb-7 md:mb-8 relative group/row max-w-[1600px] mx-auto">
       {/* Row Header */}
-      <div className="flex items-baseline justify-between px-4 md:px-12 mb-1">
-        <div className="flex items-center gap-3">
-          <h2 className="text-lg md:text-xl text-[#f9f9f9] font-extrabold tracking-tight">
+      <div className="flex items-center justify-between px-4 md:px-12 mb-1">
+        <div className="flex items-center gap-2.5">
+          <h2 className="text-[17px] sm:text-lg md:text-xl text-[#f9f9f9] font-extrabold tracking-tight">
             {title}
           </h2>
           <span className="text-xs font-semibold text-gray-400 bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-full">
@@ -53,7 +54,10 @@ const CategoryRow = ({ title, categoryId, projects = [] }) => {
         {categoryId && (
           <Link
             to={`/category/${categoryId}`}
-            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-[#38bdf8] transition-colors"
+            onClick={() =>
+              logCategoryClick(categoryId, title, "home_row_view_all")
+            }
+            className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gray-400 hover:text-[#38bdf8] transition-colors flex-shrink-0"
           >
             <span>View All</span>
             <ArrowRight size={13} />
@@ -81,21 +85,24 @@ const CategoryRow = ({ title, categoryId, projects = [] }) => {
           </div>
         )}
 
-        {/* Scroll Container */}
+        {/* Scroll Container: generous 80vw cards with snap scrolling on mobile */}
         <div
           ref={rowRef}
           onScroll={handleScroll}
-          className="flex overflow-x-auto px-4 md:px-12 pt-3 pb-6 gap-5 no-scrollbar scroll-smooth items-start"
+          className="flex overflow-x-auto px-4 md:px-12 pt-3 pb-5 md:pb-6 gap-4 md:gap-5 no-scrollbar scroll-smooth snap-x snap-mandatory scroll-pl-4 md:scroll-pl-12 items-start"
         >
           {projects.map((project) => (
             <div
               key={project.id}
-              className="flex-none w-[68vw] sm:w-[42vw] md:w-[28vw] lg:w-[21.5vw] max-w-[340px] transition-all duration-300"
+              className="flex-none snap-start w-[80vw] sm:w-[46vw] md:w-[28vw] lg:w-[21.5vw] max-w-[340px] transition-all duration-300"
             >
-              <ProjectTile project={project} />
+              <ProjectTile
+                project={project}
+                sourceSection={`home_row_${categoryId || "featured"}`}
+              />
             </div>
           ))}
-          <div className="w-4 md:w-8 flex-none" />
+          <div className="w-2 md:w-8 flex-none" />
         </div>
 
         {/* Right Arrow */}

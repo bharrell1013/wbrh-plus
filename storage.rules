@@ -2,9 +2,11 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
-    // Allow public read access to portfolio assets; block all unauthenticated client writes
+    // Allow direct asset fetches (get) for public portfolio media & builds,
+    // while blocking bucket enumeration (list) and all client writes.
     match /{allPaths=**} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if false;
       allow write: if false;
     }
   }

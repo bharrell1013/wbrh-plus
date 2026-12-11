@@ -10,20 +10,27 @@ import {
   Briefcase,
   Sparkles,
 } from "lucide-react";
-import { logSocialLinkClick, getProjects } from "../firebaseUtils";
+import {
+  logSocialLinkClick,
+  logNavigationClick,
+  getProjects,
+} from "../firebaseUtils";
+import { sanitizeExternalUrl } from "../utils/security";
+
+const DEFAULT_COLLECTR_URL =
+  "https://app.getcollectr.com/showcase/profile/84112572-7e99-40a4-b038-d0c01f122005";
 
 const AboutMePage = () => {
-  const [collectrLink, setCollectrLink] = useState(
-    "https://app.getcollectr.com/showcase/profile/84112572-7e99-40a4-b038-d0c01f122005"
-  );
+  const [collectrLink, setCollectrLink] = useState(DEFAULT_COLLECTR_URL);
 
   useEffect(() => {
     const fetchLink = async () => {
       try {
         const projects = await getProjects();
         const projectWithLink = projects.find((p) => p.links?.collectr);
-        if (projectWithLink?.links?.collectr) {
-          setCollectrLink(projectWithLink.links.collectr);
+        const safeUrl = sanitizeExternalUrl(projectWithLink?.links?.collectr);
+        if (safeUrl) {
+          setCollectrLink(safeUrl);
         }
       } catch (error) {
         console.error("Error fetching collectr link:", error);
@@ -125,8 +132,8 @@ const AboutMePage = () => {
         {/* Ambient Radial Glows */}
         <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[320px] rounded-full bg-[#00b4d8]/15 blur-3xl" />
 
-        <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-8 pt-10 pb-12 flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
-          <div className="flex flex-col md:flex-row items-center gap-6">
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-8 pb-10 md:pt-10 md:pb-12 flex flex-col md:flex-row items-center md:items-end justify-between gap-6 text-center md:text-left">
+          <div className="flex flex-col md:flex-row items-center gap-5 md:gap-6">
             {/* Disney+ Profile Avatar Emblem */}
             <div className="relative flex-shrink-0">
               <div className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-gradient-to-br from-[#00b4d8] via-[#0284c7] to-[#1e3a8a] flex items-center justify-center text-3xl md:text-4xl font-extrabold text-white shadow-[0_0_35px_rgba(0,180,216,0.45)] ring-4 ring-white/20">
@@ -139,9 +146,9 @@ const AboutMePage = () => {
 
             <div>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[11px] font-extrabold uppercase tracking-[0.14em]">
-                  <Briefcase size={12} />
-                  Fullstack Software Engineer · D.R. Horton
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#00b4d8]/20 border border-[#00b4d8]/40 text-[#38bdf8] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.07em] sm:tracking-[0.14em] whitespace-nowrap">
+                  <Briefcase size={12} className="flex-shrink-0" />
+                  <span>Fullstack Software Engineer · D.R. Horton</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.06] border border-white/10 text-gray-300 text-[11px] font-bold">
                   Purdue CS &apos;25
@@ -151,17 +158,18 @@ const AboutMePage = () => {
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-2">
                 Bailey Harrell
               </h1>
-              <p className="text-gray-300 text-sm md:text-base max-w-xl">
+              <p className="text-gray-300 text-sm md:text-base max-w-xl mx-auto md:mx-0">
                 Engineering enterprise full-stack web &amp; mobile platforms
                 with the pacing and intentionality of cinema.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-3 flex-shrink-0 w-full sm:w-auto">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white text-[#090b13] hover:bg-[#38bdf8] font-extrabold text-xs uppercase tracking-wider transition-colors shadow-lg"
+              onClick={() => logNavigationClick("View Work CTA", "/", "about_hero")}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 sm:px-5 sm:py-2.5 rounded-xl sm:rounded-lg bg-white text-[#090b13] hover:bg-[#38bdf8] font-extrabold text-xs uppercase tracking-wider transition-colors shadow-lg w-full sm:w-auto max-w-[240px]"
             >
               <Sparkles size={14} />
               <span>View Work</span>
@@ -171,16 +179,16 @@ const AboutMePage = () => {
       </div>
 
       {/* Main Content Container */}
-      <div className="max-w-5xl mx-auto px-6 md:px-8 pt-10 space-y-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 pt-8 md:pt-10 space-y-8 md:space-y-10">
         {/* Bio Section */}
-        <div className="relative overflow-hidden bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 backdrop-blur-md rounded-2xl p-7 md:p-9 disney-card-shadow border border-white/10">
+        <div className="relative overflow-hidden bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 backdrop-blur-md rounded-2xl p-5 sm:p-7 md:p-9 disney-card-shadow border border-white/10">
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
 
-          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-5 tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-4 md:mb-5 tracking-tight">
             Hello, World!
           </h2>
 
-          <div className="space-y-5 text-gray-200 text-base md:text-[17px] leading-relaxed">
+          <div className="space-y-4 md:space-y-5 text-gray-200 text-[15px] sm:text-base md:text-[17px] leading-relaxed">
             <p>
               I’m{" "}
               <span className="font-bold text-[#38bdf8]">Bailey Harrell</span>,
@@ -217,7 +225,7 @@ const AboutMePage = () => {
                 rel="noopener noreferrer"
                 className="text-[#38bdf8] hover:text-white underline decoration-[#38bdf8]/50 underline-offset-4 transition-colors font-semibold"
                 onClick={() =>
-                  logSocialLinkClick("Collectr (Bio)", collectrLink)
+                  logSocialLinkClick("Collectr", collectrLink, "about_bio")
                 }
               >
                 collecting Pokémon cards
@@ -231,14 +239,14 @@ const AboutMePage = () => {
 
         {/* Skills & Expertise */}
         <div>
-          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-5 tracking-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-4 md:mb-5 tracking-tight">
             Skills &amp; Expertise
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {skills.map(({ category, icon: Icon, items }) => (
               <div
                 key={category}
-                className="relative bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-6 disney-card-shadow border border-white/10 hover:border-[#38bdf8]/40 transition-all duration-300 group"
+                className="relative bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-5 sm:p-6 disney-card-shadow border border-white/10 hover:border-[#38bdf8]/40 transition-all duration-300 group"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 rounded-lg bg-[#00b4d8]/15 border border-[#00b4d8]/30 text-[#38bdf8]">
@@ -264,9 +272,9 @@ const AboutMePage = () => {
         </div>
 
         {/* Education & Achievements */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-7 disney-card-shadow border border-white/10">
-            <div className="flex items-center gap-3 mb-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-5 sm:p-7 disney-card-shadow border border-white/10">
+            <div className="flex items-center gap-3 mb-4 md:mb-5">
               <div className="p-2.5 rounded-xl bg-[#00b4d8]/15 border border-[#00b4d8]/30 text-[#38bdf8]">
                 <GraduationCap size={20} />
               </div>
@@ -304,8 +312,8 @@ const AboutMePage = () => {
             </div>
           </div>
 
-          <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-7 disney-card-shadow border border-white/10">
-            <div className="flex items-center gap-3 mb-5">
+          <div className="bg-gradient-to-b from-[#1a1f30]/90 to-[#111522]/90 rounded-2xl p-5 sm:p-7 disney-card-shadow border border-white/10">
+            <div className="flex items-center gap-3 mb-4 md:mb-5">
               <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400">
                 <Award size={20} />
               </div>
@@ -314,7 +322,7 @@ const AboutMePage = () => {
               </h3>
             </div>
 
-            <ul className="space-y-3.5">
+            <ul className="space-y-3">
               {[
                 {
                   title: "Eagle Scout",
@@ -348,24 +356,30 @@ const AboutMePage = () => {
 
         {/* Unified Disney+ Hub Social Links */}
         <div>
-          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-5 tracking-tight">
+          <h2 className="text-xl md:text-2xl font-extrabold text-white mb-4 md:mb-5 tracking-tight">
             Connect &amp; Profiles
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 md:gap-4">
             {socialProfiles.map((profile) => (
               <a
                 key={profile.name}
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => logSocialLinkClick(profile.name, profile.url)}
-                className={`group relative overflow-hidden flex items-center justify-between p-4 rounded-xl bg-gradient-to-b from-[#1f2437] to-[#131724] border border-white/15 ${profile.hoverBorder} transition-all duration-300 hover:-translate-y-0.5 disney-card-shadow`}
+                onClick={() =>
+                  logSocialLinkClick(
+                    profile.name,
+                    profile.url,
+                    "about_profile_cards"
+                  )
+                }
+                className={`group relative overflow-hidden flex items-center justify-between p-4 rounded-xl bg-gradient-to-b from-[#1f2437] to-[#131724] border border-white/15 ${profile.hoverBorder} transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] disney-card-shadow`}
               >
                 <div
                   className={`absolute inset-0 bg-gradient-to-br ${profile.accentBg} opacity-40 group-hover:opacity-100 transition-opacity`}
                 />
                 <div className="relative z-10 flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-lg bg-black/30 border border-white/10 flex items-center justify-center p-2">
+                  <div className="w-10 h-10 rounded-lg bg-black/30 border border-white/10 flex items-center justify-center p-2 flex-shrink-0">
                     <img
                       src={profile.logo}
                       alt={profile.name}
@@ -383,7 +397,7 @@ const AboutMePage = () => {
                 </div>
                 <ExternalLink
                   size={15}
-                  className="relative z-10 text-gray-400 group-hover:text-white transition-colors"
+                  className="relative z-10 text-gray-400 group-hover:text-white transition-colors flex-shrink-0"
                 />
               </a>
             ))}

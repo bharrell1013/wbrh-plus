@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { logProjectClick } from "../firebaseUtils";
+import { sanitizeAssetUrl } from "../utils/security";
 
 // Projects whose cover images are logos, square app icons, or edge-to-edge title banners
 // benefit from a blurred ambient backdrop + object-contain framing so logos are never clipped.
@@ -21,8 +22,12 @@ const needsContainedFraming = (project) => {
   );
 };
 
-const ProjectTile = ({ project }) => {
+const ProjectTile = ({ project, sourceSection = "project_grid" }) => {
   const useContain = needsContainedFraming(project);
+  const safeImageUrl = sanitizeAssetUrl(
+    project.imageUrl,
+    "/api/placeholder/400/225"
+  );
   const projectYear = project.createdAt
     ? new Date(project.createdAt).getFullYear()
     : null;
@@ -39,15 +44,15 @@ const ProjectTile = ({ project }) => {
   return (
     <Link
       to={`/project/${project.id}`}
-      className="group/tile block relative w-full transition-all duration-300 ease-out z-10 hover:z-20"
-      onClick={() => logProjectClick(project)}
+      className="group/tile block relative w-full transition-all duration-300 ease-out z-10 hover:z-20 active:scale-[0.98]"
+      onClick={() => logProjectClick(project, sourceSection)}
     >
       {/* 16:9 Media Poster Frame */}
-      <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-[#141824] disney-card-shadow group-hover/tile:disney-card-shadow-hover border-[2px] border-white/[0.12] group-hover/tile:border-white/90 transition-all duration-300 group-hover/tile:scale-[1.04]">
+      <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-[#141824] disney-card-shadow group-hover/tile:disney-card-shadow-hover border-[2px] border-white/[0.12] group-hover/tile:border-white/90 transition-all duration-300 md:group-hover/tile:scale-[1.04]">
         {/* Ambient Blurred Backdrop for Contained Logos/Icons */}
-        {useContain && project.imageUrl && (
+        {useContain && safeImageUrl && (
           <img
-            src={project.imageUrl}
+            src={safeImageUrl}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-35 select-none pointer-events-none"
@@ -56,7 +61,7 @@ const ProjectTile = ({ project }) => {
 
         {/* Primary Thumbnail */}
         <img
-          src={project.imageUrl || "/api/placeholder/400/225"}
+          src={safeImageUrl}
           alt={project.title}
           loading="lazy"
           decoding="async"
@@ -82,7 +87,7 @@ const ProjectTile = ({ project }) => {
 
         {/* Subtle Hover Vignette with Tech Pills */}
         {project.technologies?.length > 0 && (
-          <div className="absolute inset-x-0 bottom-0 z-20 p-3 bg-gradient-to-t from-[#090b13]/95 via-[#090b13]/75 to-transparent opacity-0 group-hover/tile:opacity-100 transition-opacity duration-300 flex flex-wrap items-center gap-1.5">
+          <div className="hidden md:flex absolute inset-x-0 bottom-0 z-20 p-3 bg-gradient-to-t from-[#090b13]/95 via-[#090b13]/75 to-transparent opacity-0 group-hover/tile:opacity-100 transition-opacity duration-300 flex-wrap items-center gap-1.5">
             {project.technologies.slice(0, 3).map((tech) => (
               <span
                 key={tech}
@@ -100,10 +105,10 @@ const ProjectTile = ({ project }) => {
         )}
       </div>
 
-      {/* Clean Metadata Caption Below Frame (Eliminates Logo/Text Collisions & Duplicate Titles) */}
+      {/* Clean Metadata Caption Below Frame */}
       <div className="mt-2.5 px-0.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-white group-hover/tile:text-[#38bdf8] font-bold text-sm md:text-[15px] leading-snug truncate transition-colors">
+          <h3 className="text-white group-hover/tile:text-[#38bdf8] font-bold text-[15px] leading-snug truncate transition-colors">
             {project.title}
           </h3>
         </div>

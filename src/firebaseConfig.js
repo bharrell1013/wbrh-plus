@@ -1,7 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 
 const firebaseConfig = {
   apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
@@ -29,10 +29,32 @@ if (missingKeys.length) {
 
 const app = initializeApp(firebaseConfig);
 
-export const db = getFirestore(app);
-export const storage = getStorage(app);
-export const analytics =
-  typeof window !== "undefined" && firebaseConfig.measurementId
-    ? getAnalytics(app)
-    : null;
+// Optional Firebase App Check (activates automatically once REACT_APP_FIREBASE_APPCHECK_SITE_KEY is configured)
+if (
+  typeof window !== "undefined" &&
+  process.env.REACT_APP_FIREBASE_APPCHECK_SITE_KEY
+) {
+  try {
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(
+        process.env.REACT_APP_FIREBASE_APPCHECK_SITE_KEY
+      ),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } catch (error) {
+    console.warn("Firebase App Check initialization skipped:", error);
+  }
+}
 
+export const db = getFirestore(app);
+
+let analyticsInstance = null;
+if (typeof window !== "undefined" && firebaseConfig.measurementId) {
+  try {
+    analyticsInstance = getAnalytics(app);
+  } catch (error) {
+    console.warn("Firebase Analytics unavailable:", error);
+  }
+}
+
+export const analytics = analyticsInstance;

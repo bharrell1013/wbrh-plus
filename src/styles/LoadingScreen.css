@@ -122,3 +122,17 @@
     transform: scale(1);
   }
 }
+
+@media (max-width: 480px) {
+  .animation-wrapper {
+    transform: scale(0.76);
+    transform-origin: center center;
+  }
+}
+
+@media (max-width: 360px) {
+  .animation-wrapper {
+    transform: scale(0.66);
+    transform-origin: center center;
+  }
+}

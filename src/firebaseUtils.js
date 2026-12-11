@@ -6,64 +6,31 @@ import {
   getDoc,
   query,
   where,
-  addDoc,
 } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { db, storage, analytics } from "./firebaseConfig";
-import { logEvent } from "firebase/analytics";
+import { db } from "./firebaseConfig";
+
+// Re-export structured analytics helpers for clean consumption across pages & components
+export {
+  logAnalyticsEvent,
+  logPageView,
+  logProjectClick,
+  logCategoryClick,
+  logNavigationClick,
+  logSocialLinkClick,
+  logHeroInteraction,
+  logProjectTabSwitch,
+  logProjectScreenshotView,
+  logProjectExternalLink,
+  logFilmInteraction,
+  reportResolvedPageView,
+  usePageAnalytics,
+} from "./utils/analytics";
 
 // Simple in-memory cache to avoid redundant Firestore reads across page navigations
 let cachedAllProjects = null;
 let pendingAllProjectsPromise = null;
 let cachedCategories = null;
 let pendingCategoriesPromise = null;
-
-// Analytics Helpers
-export const logAnalyticsEvent = (eventName, params = {}) => {
-  if (analytics) {
-    try {
-      logEvent(analytics, eventName, params);
-    } catch (error) {
-      console.warn("Analytics Error:", error);
-    }
-  }
-};
-
-export const logPageView = (pageName) => {
-  logAnalyticsEvent("page_view", { page_title: pageName });
-};
-
-export const logProjectClick = (project) => {
-  logAnalyticsEvent("select_content", {
-    content_type: "project",
-    item_id: project.id,
-    item_name: project.title,
-    category: project.categoryId || "unknown",
-  });
-};
-
-export const logCategoryClick = (categoryId, categoryTitle) => {
-  logAnalyticsEvent("select_content", {
-    content_type: "category",
-    item_id: categoryId,
-    item_name: categoryTitle,
-  });
-};
-
-export const logNavigationClick = (label, path) => {
-  logAnalyticsEvent("navigation_click", {
-    label,
-    path,
-  });
-};
-
-export const logSocialLinkClick = (platform, url) => {
-  logAnalyticsEvent("social_link_click", {
-    platform,
-    url,
-    content_type: "social_link",
-  });
-};
 
 // Normalize Firestore project records (fix known typos & add presentation hints)
 const normalizeProject = (raw) => {
@@ -80,7 +47,7 @@ const normalizeProject = (raw) => {
   return normalized;
 };
 
-// Projects
+// Projects (read-only)
 export const getProjects = async (categoryId = null) => {
   try {
     const projectsRef = collection(db, "projects");
@@ -177,72 +144,7 @@ export const getProject = async (projectId) => {
   }
 };
 
-export const addProject = async (projectData, imageFile, zipFile) => {
-  try {
-    // Upload image first if provided
-    let imageUrl = null;
-    if (imageFile) {
-      const storageRef = ref(
-        storage,
-        `projects/${Date.now()}_${imageFile.name}`
-      );
-      await uploadBytes(storageRef, imageFile);
-      imageUrl = await getDownloadURL(storageRef);
-    }
-
-    // Upload ZIP file if provided
-    let downloadUrl = null;
-    if (zipFile) {
-      const zipStorageRef = ref(
-        storage,
-        `downloads/${Date.now()}_${zipFile.name}`
-      );
-      await uploadBytes(zipStorageRef, zipFile);
-      downloadUrl = await getDownloadURL(zipStorageRef);
-    }
-
-    // Add project to Firestore
-    const docRef = await addDoc(collection(db, "projects"), {
-      ...projectData,
-      imageUrl,
-      downloadUrl,
-      createdAt: new Date(),
-    });
-
-    cachedAllProjects = null;
-    return docRef.id;
-  } catch (error) {
-    console.error("Error adding project:", error);
-    throw error;
-  }
-};
-
-// ZIP File upload
-export const uploadZipFile = async (zipFile, fileName) => {
-  try {
-    // Use a timestamped file name to avoid collisions
-    const safeName = fileName || `${Date.now()}_${zipFile.name}`;
-
-    // Create a reference to the downloads folder for zip files
-    const storageRef = ref(storage, `downloads/${safeName}`);
-
-    // Upload the zip file
-    await uploadBytes(storageRef, zipFile);
-
-    // Get the download URL
-    const downloadUrl = await getDownloadURL(storageRef);
-
-    return {
-      fileName: safeName,
-      downloadUrl,
-    };
-  } catch (error) {
-    console.error("Error uploading ZIP file:", error);
-    throw error;
-  }
-};
-
-// Categories
+// Categories (read-only)
 export const getCategories = async () => {
   try {
     if (cachedCategories) {
@@ -309,7 +211,6 @@ export const getCategoryByDocId = async (docId) => {
         ...docSnap.data(),
       };
     }
-    console.log("No such category document!");
     return null;
   } catch (error) {
     console.error("Error getting category:", error);
